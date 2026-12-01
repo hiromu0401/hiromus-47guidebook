@@ -129,6 +129,79 @@ body {
 }
 
 /* ========================================
+   地方選択時の拡大アニメーション設定
+
+   --zoom-scale：拡大倍率
+   --zoom-origin-x：拡大基準点の横位置
+   --zoom-origin-y：拡大基準点の縦位置
+   --zoom-x：横方向への移動量（%）
+   --zoom-y：縦方向への移動量（%）
+   --zoom-duration：拡大時間（秒）
+
+   ※全地方を個別に調整可能
+======================================== */
+
+/* 北海道・東北 */
+.btn-hokkaido-tohoku {
+  --zoom-scale: 1.3;
+  --zoom-origin-x: 80%;
+  --zoom-origin-y: 35%;
+  --zoom-x: -30;
+  --zoom-y: 15;
+  --zoom-duration: 1.2;
+}
+
+/* 関東 */
+.btn-kanto {
+  --zoom-scale: 1.3;
+  --zoom-origin-x: 80%;
+  --zoom-origin-y: 35%;
+  --zoom-x: -30;
+  --zoom-y: 15;
+  --zoom-duration: 1.2;
+}
+
+/* 中部 */
+.btn-chubu {
+  --zoom-scale: 1.3;
+  --zoom-origin-x: 80%;
+  --zoom-origin-y: 35%;
+  --zoom-x: -30;
+  --zoom-y: 15;
+  --zoom-duration: 1.2;
+}
+
+/* 近畿 */
+.btn-kinki {
+  --zoom-scale: 1.3;
+  --zoom-origin-x: 80%;
+  --zoom-origin-y: 35%;
+  --zoom-x: -30;
+  --zoom-y: 15;
+  --zoom-duration: 1.2;
+}
+
+/* 中国・四国 */
+.btn-chugoku-shikoku {
+  --zoom-scale: 1.3;
+  --zoom-origin-x: 80%;
+  --zoom-origin-y: 35%;
+  --zoom-x: -30;
+  --zoom-y: 15;
+  --zoom-duration: 1.2;
+}
+
+/* 九州 */
+.btn-kyushu {
+  --zoom-scale: 1.3;
+  --zoom-origin-x: 80%;
+  --zoom-origin-y: 35%;
+  --zoom-x: -30;
+  --zoom-y: 15;
+  --zoom-duration: 1.2;
+}
+
+/* ========================================
    hokkaido_tohoku.html 都道県ボタンの位置
 ======================================== */
 .btn-hokkaido {
@@ -167,11 +240,225 @@ body {
 }
 
 /* ========================================
+   kanto.html 都県ボタンの位置
+
+   初期状態：左側に縦並び
+   必要に応じてtop/leftを変更
+======================================== */
+.btn-ibaraki {
+  top: 12%;
+  left: 15%;
+}
+
+.btn-tochigi {
+  top: 24%;
+  left: 15%;
+}
+
+.btn-gunma {
+  top: 36%;
+  left: 15%;
+}
+
+.btn-chiba {
+  top: 48%;
+  left: 15%;
+}
+
+.btn-tokyo {
+  top: 60%;
+  left: 15%;
+}
+
+.btn-saitama {
+  top: 72%;
+  left: 15%;
+}
+
+.btn-kanagawa {
+  top: 84%;
+  left: 15%;
+}
+
+/* ========================================
+   chubu.html 県ボタンの位置
+======================================== */
+.btn-niigata {
+  top: 10%;
+  left: 15%;
+}
+
+.btn-toyama {
+  top: 21%;
+  left: 15%;
+}
+
+.btn-ishikawa {
+  top: 32%;
+  left: 15%;
+}
+
+.btn-fukui {
+  top: 43%;
+  left: 15%;
+}
+
+.btn-nagano {
+  top: 54%;
+  left: 15%;
+}
+
+.btn-gifu {
+  top: 65%;
+  left: 15%;
+}
+
+.btn-yamanashi {
+  top: 76%;
+  left: 15%;
+}
+
+.btn-aichi {
+  top: 87%;
+  left: 15%;
+}
+
+/* ========================================
+   kinki.html 府県ボタンの位置
+======================================== */
+.btn-shiga {
+  top: 12%;
+  left: 15%;
+}
+
+.btn-kyoto {
+  top: 24%;
+  left: 15%;
+}
+
+.btn-hyogo {
+  top: 36%;
+  left: 15%;
+}
+
+.btn-mie {
+  top: 48%;
+  left: 15%;
+}
+
+.btn-nara {
+  top: 60%;
+  left: 15%;
+}
+
+.btn-osaka {
+  top: 72%;
+  left: 15%;
+}
+
+.btn-wakayama {
+  top: 84%;
+  left: 15%;
+}
+
+/* ========================================
+   chugoku_shikoku.html 県ボタンの位置
+======================================== */
+.btn-tottori {
+  top: 10%;
+  left: 15%;
+}
+
+.btn-shimane {
+  top: 20%;
+  left: 15%;
+}
+
+.btn-yamaguchi {
+  top: 30%;
+  left: 15%;
+}
+
+.btn-okayama {
+  top: 40%;
+  left: 15%;
+}
+
+.btn-hiroshima {
+  top: 50%;
+  left: 15%;
+}
+
+.btn-kagawa {
+  top: 60%;
+  left: 15%;
+}
+
+.btn-ehime {
+  top: 70%;
+  left: 15%;
+}
+
+.btn-tokushima {
+  top: 80%;
+  left: 15%;
+}
+
+.btn-kochi {
+  top: 90%;
+  left: 15%;
+}
+
+/* ========================================
+   kyushu.html 県ボタンの位置
+======================================== */
+.btn-oita {
+  top: 10%;
+  left: 15%;
+}
+
+.btn-fukuoka {
+  top: 21%;
+  left: 15%;
+}
+
+.btn-saga {
+  top: 32%;
+  left: 15%;
+}
+
+.btn-nagasaki {
+  top: 43%;
+  left: 15%;
+}
+
+.btn-miyazaki {
+  top: 54%;
+  left: 15%;
+}
+
+.btn-kumamoto {
+  top: 65%;
+  left: 15%;
+}
+
+.btn-kagoshima {
+  top: 76%;
+  left: 15%;
+}
+
+.btn-okinawa {
+  top: 87%;
+  left: 15%;
+}
+
+/* ========================================
    地方ページの装飾付き白枠
 ======================================== */
 .region-content-box {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 /* ========================================
@@ -179,53 +466,34 @@ body {
 ======================================== */
 .corner-decoration {
   position: absolute;
-
-  /* 白枠の横幅に対する割合 */
+  display: block;
   width: 27%;
-
-  /* PCで大きくなりすぎないよう制限 */
   max-width: 150px;
-
-  /* 元画像の縦横比を維持 */
   height: auto;
-
-  /* 画像の変形を防止 */
   object-fit: contain;
-
-  /* 地図やボタンの操作を妨げない */
   pointer-events: none;
-
-  /* 装飾画像を前面に表示 */
-  z-index: 3;
+  z-index: 1;
 }
 
-/* ========================================
-   左上の装飾
-======================================== */
+/* 左上 */
 .corner-top-left {
   top: 0;
   left: 0;
 }
 
-/* ========================================
-   右上の装飾
-======================================== */
+/* 右上 */
 .corner-top-right {
   top: 0;
   right: 0;
 }
 
-/* ========================================
-   左下の装飾
-======================================== */
+/* 左下 */
 .corner-bottom-left {
   bottom: 0;
   left: 0;
 }
 
-/* ========================================
-   右下の装飾
-======================================== */
+/* 右下 */
 .corner-bottom-right {
   bottom: 0;
   right: 0;
@@ -234,17 +502,65 @@ body {
 /* ========================================
    地方ページの地図と見出し
 ======================================== */
-
-/* 見出しを装飾画像より前面に表示 */
 .region-content-box .region-heading {
   position: relative;
-  z-index: 4;
+  z-index: 3;
 }
 
-/* 地図と都道県ボタンの表示位置 */
 .region-content-box .map-container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+
+/* ========================================
+   地方ページの見出し：共通
+======================================== */
+.region-heading {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.region-heading p {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.3;
+}
+
+/* ========================================
+   地方ページの見出し：地方別カラー
+======================================== */
+
+/* 北海道・東北 */
+.page-tohoku .region-heading p {
+  color: #459EE2;
+}
+
+/* 関東 */
+.page-kanto .region-heading p {
+  color: #459EE2;
+}
+
+/* 中部 */
+.page-chubu .region-heading p {
+  color: #459EE2;
+}
+
+/* 近畿 */
+.page-kinki .region-heading p {
+  color: #459EE2;
+}
+
+/* 中国・四国 */
+.page-chugoku-shikoku .region-heading p {
+  color: #459EE2;
+}
+
+/* 九州 */
+.page-kyushu .region-heading p {
+  color: #459EE2;
 }
 
 /* ========================================
@@ -277,46 +593,14 @@ body {
 }
 
 /* ========================================
-   地方ページの見出し
-======================================== */
-.region-heading {
-  width: 100%;
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.region-heading p {
-  font-family: 'M PLUS Rounded 1c', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: #222222;
-  line-height: 1.3;
-}
-
-/* ========================================
-   北海道・東北地方の見出し専用設定
-======================================== */
-.page-tohoku .region-heading p {
-  font-size: 18px;
-  color: #459EE2;
-}
-
-/* ========================================
    観光タイプアイコン
 ======================================== */
 .spot-type-icon {
   position: absolute;
-
-  /* 写真上端から70px上に配置 */
   top: -70px;
-
-  /* 写真の右端に揃える */
   right: 0;
-
-  /* アイコンの大きさ */
   width: 55px;
   height: auto;
-
   z-index: 3;
   pointer-events: none;
 }
@@ -467,7 +751,6 @@ body {
   padding: 8px 4px;
 }
 
-/* おすすめ度の文字 */
 .spot-rating-label {
   font-family: 'M PLUS Rounded 1c', sans-serif;
   font-size: clamp(14px, 3.8vw, 20px);
@@ -477,7 +760,6 @@ body {
   margin-bottom: 8px;
 }
 
-/* おすすめ度の星画像 */
 .spot-rating-image {
   display: block;
   width: 65%;
@@ -499,7 +781,6 @@ body {
   border-left: 1px solid #E5D5D8;
 }
 
-/* 全国ランキングの文字 */
 .ranking-label {
   font-family: 'M PLUS Rounded 1c', sans-serif;
   font-size: clamp(14px, 3.8vw, 20px);
@@ -510,7 +791,6 @@ body {
   margin-bottom: 8px;
 }
 
-/* 順位と/47の横並び */
 .ranking-number {
   display: flex;
   align-items: baseline;
@@ -520,7 +800,6 @@ body {
   white-space: nowrap;
 }
 
-/* 順位の数字：見出しより2px大きい */
 .rank-main {
   font-family: 'M PLUS Rounded 1c', sans-serif;
   font-size: clamp(16px, calc(3.8vw + 2px), 22px);
@@ -530,7 +809,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* /47：臙脂色 */
 .rank-total {
   font-family: 'M PLUS Rounded 1c', sans-serif;
   font-size: clamp(12px, 3.5vw, 18px);
@@ -539,7 +817,6 @@ body {
   line-height: 1.2;
 }
 
-/* 評価未設定時は星画像を非表示 */
 .spot-title-rating img[hidden],
 .spot-rating-image[hidden] {
   display: none;
@@ -591,6 +868,14 @@ body {
 /* ========================================
    スマートフォン対応
 ======================================== */
+@media (max-width: 480px) {
+  .region-content-box > .corner-decoration {
+    width: 24%;
+    max-width: none;
+    height: auto;
+  }
+}
+
 @media (max-width: 360px) {
   .content-box {
     padding: 10px;
