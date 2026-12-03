@@ -246,38 +246,38 @@ body {
    必要に応じてtop/leftを変更
 ======================================== */
 .btn-ibaraki {
-  top: 30%;
-  left: 67%;
+  top: 35%;
+  left: 72%;
 }
 
 .btn-tochigi {
-  top: 30%;
-  left: 50%;
+  top: 35%;
+  left: 42%;
 }
 
 .btn-gunma {
-  top: 30%;
-  left: 33%;
+  top: 35%;
+  left: 25%;
 }
 
 .btn-chiba {
-  top: 60%;
+  top: 620%;
   left: 67%;
 }
 
 .btn-tokyo {
-  top: 72%;
-  left: 42%;
+  top: 65%;
+  left: 32%;
 }
 
 .btn-saitama {
-  top: 66%;
-  left: 42%;
+  top: 58%;
+  left: 32%;
 }
 
 .btn-kanagawa {
-  top: 80%;
-  left: 42%;
+  top: 75%;
+  left: 25%;
 }
 
 /* ========================================
