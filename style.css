@@ -156,8 +156,8 @@ body {
   --zoom-scale: 2.7;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: -30;
-  --zoom-y: -40;
+  --zoom-x: -150;
+  --zoom-y: -100;
   --zoom-duration: 1.2;
 }
 
@@ -246,38 +246,38 @@ body {
    必要に応じてtop/leftを変更
 ======================================== */
 .btn-ibaraki {
-  top: 35%;
-  left: 72%;
+  top: 32%;
+  left: 70%;
 }
 
 .btn-tochigi {
-  top: 35%;
-  left: 42%;
+  top: 32%;
+  left: 46%;
 }
 
 .btn-gunma {
-  top: 35%;
-  left: 25%;
+  top: 32%;
+  left: 28%;
 }
 
 .btn-chiba {
-  top: 620%;
-  left: 67%;
+  top: 62%;
+  left: 70%;
 }
 
 .btn-tokyo {
-  top: 65%;
-  left: 32%;
+  top: 66%;
+  left: 35%;
 }
 
 .btn-saitama {
-  top: 58%;
-  left: 32%;
+  top: 55%;
+  left: 35%;
 }
 
 .btn-kanagawa {
-  top: 75%;
-  left: 25%;
+  top: 78%;
+  left: 26%;
 }
 
 /* ========================================
