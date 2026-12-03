@@ -153,11 +153,11 @@ body {
 
 /* 関東 */
 .btn-kanto {
-  --zoom-scale: 2.4;
+  --zoom-scale: 2.7;
   --zoom-origin-x: 80%;
   --zoom-origin-y: 77%;
-  --zoom-x: -40;
-  --zoom-y: -35;
+  --zoom-x: 0;
+  --zoom-y: 0;
   --zoom-duration: 1.2;
 }
 
@@ -246,38 +246,38 @@ body {
    必要に応じてtop/leftを変更
 ======================================== */
 .btn-ibaraki {
-  top: 12%;
-  left: 15%;
+  top: 30%;
+  left: 67%;
 }
 
 .btn-tochigi {
-  top: 24%;
-  left: 15%;
+  top: 30%;
+  left: 50%;
 }
 
 .btn-gunma {
-  top: 36%;
-  left: 15%;
+  top: 30%;
+  left: 33%;
 }
 
 .btn-chiba {
-  top: 48%;
-  left: 15%;
+  top: 60%;
+  left: 67%;
 }
 
 .btn-tokyo {
-  top: 60%;
-  left: 15%;
+  top: 72%;
+  left: 42%;
 }
 
 .btn-saitama {
-  top: 72%;
-  left: 15%;
+  top: 66%;
+  left: 42%;
 }
 
 .btn-kanagawa {
-  top: 84%;
-  left: 15%;
+  top: 80%;
+  left: 42%;
 }
 
 /* ========================================
