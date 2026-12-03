@@ -153,7 +153,7 @@ body {
 
 /* 関東 */
 .btn-kanto {
-  --zoom-scale: 2;
+  --zoom-scale: 2.4;
   --zoom-origin-x: 80%;
   --zoom-origin-y: 77%;
   --zoom-x: -30;
@@ -163,7 +163,7 @@ body {
 
 /* 中部 */
 .btn-chubu {
-  --zoom-scale: 1.3;
+  --zoom-scale: 2;
   --zoom-origin-x: 80%;
   --zoom-origin-y: 35%;
   --zoom-x: -30;
@@ -173,31 +173,31 @@ body {
 
 /* 近畿 */
 .btn-kinki {
-  --zoom-scale: 1.3;
-  --zoom-origin-x: 80%;
-  --zoom-origin-y: 35%;
-  --zoom-x: -30;
-  --zoom-y: 15;
+  --zoom-scale: 2.4;
+  --zoom-origin-x: 45%;
+  --zoom-origin-y: 80%;
+  --zoom-x: 5;
+  --zoom-y: -30;
   --zoom-duration: 1.2;
 }
 
 /* 中国・四国 */
 .btn-chugoku-shikoku {
-  --zoom-scale: 1.3;
-  --zoom-origin-x: 80%;
-  --zoom-origin-y: 35%;
-  --zoom-x: -30;
-  --zoom-y: 15;
+  --zoom-scale: 2.4;
+  --zoom-origin-x: 25%;
+  --zoom-origin-y: 80%;
+  --zoom-x: 25;
+  --zoom-y: -30;
   --zoom-duration: 1.2;
 }
 
 /* 九州 */
 .btn-kyushu {
-  --zoom-scale: 1.3;
-  --zoom-origin-x: 80%;
-  --zoom-origin-y: 35%;
-  --zoom-x: -30;
-  --zoom-y: 15;
+  --zoom-scale: 2.4;
+  --zoom-origin-x: 10%;
+  --zoom-origin-y: 85%;
+  --zoom-x: 40;
+  --zoom-y: 35;
   --zoom-duration: 1.2;
 }
 
