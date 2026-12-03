@@ -156,8 +156,8 @@ body {
   --zoom-scale: 2.7;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: -150;
-  --zoom-y: -100;
+  --zoom-x: -100;
+  --zoom-y: -70;
   --zoom-duration: 1.2;
 }
 
