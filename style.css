@@ -164,40 +164,40 @@ body {
 /* 中部 */
 .btn-chubu {
   --zoom-scale: 2;
-  --zoom-origin-x: 60%;
-  --zoom-origin-y: 80%;
-  --zoom-x: -10;
-  --zoom-y: 30;
+  --zoom-origin-x: 50%;
+  --zoom-origin-y: 50%;
+  --zoom-x: -20;
+  --zoom-y: -70;
   --zoom-duration: 1.2;
 }
 
 /* 近畿 */
 .btn-kinki {
   --zoom-scale: 2.7;
-  --zoom-origin-x: 45%;
-  --zoom-origin-y: 80%;
-  --zoom-x: 10;
-  --zoom-y: -50;
+  --zoom-origin-x: 50%;
+  --zoom-origin-y: 50%;
+  --zoom-x: 20;
+  --zoom-y: -80;
   --zoom-duration: 1.2;
 }
 
 /* 中国・四国 */
 .btn-chugoku-shikoku {
   --zoom-scale: 2.7;
-  --zoom-origin-x: 25%;
-  --zoom-origin-y: 80%;
-  --zoom-x: 35;
-  --zoom-y: -50;
+  --zoom-origin-x: 50%;
+  --zoom-origin-y: 50%;
+  --zoom-x: 85;
+  --zoom-y: -80;
   --zoom-duration: 1.2;
 }
 
 /* 九州 */
 .btn-kyushu {
   --zoom-scale: 2.7;
-  --zoom-origin-x: 10%;
-  --zoom-origin-y: 90%;
-  --zoom-x: 50;
-  --zoom-y: 55;
+  --zoom-origin-x: 50%;
+  --zoom-origin-y: 50%;
+  --zoom-x: 95;
+  --zoom-y: -80;
   --zoom-duration: 1.2;
 }
 
