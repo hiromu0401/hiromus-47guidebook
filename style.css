@@ -153,11 +153,11 @@ body {
 
 /* 関東 */
 .btn-kanto {
-  --zoom-scale: 1.3;
+  --zoom-scale: 2;
   --zoom-origin-x: 80%;
-  --zoom-origin-y: 35%;
+  --zoom-origin-y: 77%;
   --zoom-x: -30;
-  --zoom-y: 15;
+  --zoom-y: -20;
   --zoom-duration: 1.2;
 }
 
