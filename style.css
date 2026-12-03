@@ -525,7 +525,7 @@ body {
   font-family: 'M PLUS Rounded 1c', sans-serif;
   font-size: 18px;
   font-weight: 700;
-  color: #222222;
+  color: #A52035;
   line-height: 1.3;
 }
 
@@ -535,32 +535,32 @@ body {
 
 /* 北海道・東北 */
 .page-tohoku .region-heading p {
-  color: #459EE2;
+  color: #A52035;
 }
 
 /* 関東 */
 .page-kanto .region-heading p {
-  color: #459EE2;
+  color: #A52035;
 }
 
 /* 中部 */
 .page-chubu .region-heading p {
-  color: #459EE2;
+  color: #A52035;
 }
 
 /* 近畿 */
 .page-kinki .region-heading p {
-  color: #459EE2;
+  color: #A52035;
 }
 
 /* 中国・四国 */
 .page-chugoku-shikoku .region-heading p {
-  color: #459EE2;
+  color: #A52035;
 }
 
 /* 九州 */
 .page-kyushu .region-heading p {
-  color: #459EE2;
+  color: #A52035;
 }
 
 /* ========================================
