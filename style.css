@@ -156,8 +156,8 @@ body {
   --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: -58;
-  --zoom-y: -55;
+  --zoom-x: -63;
+  --zoom-y: -58;
   --zoom-duration: 1.2;
 }
 
@@ -187,7 +187,7 @@ body {
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 42;
-  --zoom-y: -60;
+  --zoom-y: -56;
   --zoom-duration: 1.2;
 }
 
@@ -197,7 +197,7 @@ body {
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 70;
-  --zoom-y: -67;
+  --zoom-y: -63;
   --zoom-duration: 1.2;
 }
 
@@ -215,12 +215,12 @@ body {
 }
 
 .btn-akita {
-  top: 60%;
+  top: 65%;
   left: 35%;
 }
 
 .btn-iwate {
-  top: 60%;
+  top: 65%;
   left: 62%;
 }
 
@@ -231,7 +231,7 @@ body {
 
 .btn-fukushima {
   top: 90%;
-  left: 50%;
+  left: 48%;
 }
 
 .btn-yamagata {
@@ -252,7 +252,7 @@ body {
 
 .btn-tochigi {
   top: 32%;
-  left: 49%;
+  left: 48%;
 }
 
 .btn-gunma {
@@ -305,7 +305,7 @@ body {
 
 .btn-nagano {
   top: 50%;
-  left: 63%;
+  left: 64%;
 }
 
 .btn-gifu {
@@ -343,7 +343,7 @@ body {
 
 .btn-hyogo {
   top: 36%;
-  left: 29%;
+  left: 30%;
 }
 
 .btn-mie {
@@ -362,7 +362,7 @@ body {
 }
 
 .btn-wakayama {
-  top: 87%;
+  top: 84%;
   left: 43%;
 }
 
@@ -390,7 +390,7 @@ body {
 }
 
 .btn-hiroshima {
-  top: 40%;
+  top: 38%;
   left: 36%;
 }
 
@@ -424,7 +424,7 @@ body {
 
 .btn-fukuoka {
   top: 28%;
-  left: 60%;
+  left: 59%;
 }
 
 .btn-saga {
@@ -444,7 +444,7 @@ body {
 
 .btn-kumamoto {
   top: 55%;
-  left: 60%;
+  left: 59%;
 }
 
 .btn-kagoshima {
