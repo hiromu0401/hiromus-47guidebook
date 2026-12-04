@@ -157,7 +157,7 @@ body {
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: -63;
-  --zoom-y: -58;
+  --zoom-y: -65;
   --zoom-duration: 1.2;
 }
 
@@ -186,8 +186,8 @@ body {
   --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 42;
-  --zoom-y: -56;
+  --zoom-x: 48;
+  --zoom-y: -75;
   --zoom-duration: 1.2;
 }
 
@@ -196,8 +196,8 @@ body {
   --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 70;
-  --zoom-y: -63;
+  --zoom-x: 85;
+  --zoom-y: -78;
   --zoom-duration: 1.2;
 }
 
@@ -215,17 +215,17 @@ body {
 }
 
 .btn-akita {
-  top: 65%;
+  top: 67%;
   left: 35%;
 }
 
 .btn-iwate {
-  top: 65%;
+  top: 67%;
   left: 62%;
 }
 
 .btn-miyagi {
-  top: 75%;
+  top: 77%;
   left: 62%;
 }
 
@@ -235,7 +235,7 @@ body {
 }
 
 .btn-yamagata {
-  top: 75%;
+  top: 77%;
   left: 35%;
 }
 
