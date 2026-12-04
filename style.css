@@ -100,7 +100,7 @@ body {
 ======================================== */
 .btn-hokkaido-tohoku {
   top: 43%;
-  left: 84%;
+  left: 83%;
 }
 
 .btn-kanto {
@@ -109,23 +109,23 @@ body {
 }
 
 .btn-chubu {
-  top: 74%;
-  left: 64%;
+  top: 76%;
+  left: 65%;
 }
 
 .btn-kinki {
   top: 85%;
-  left: 45%;
+  left: 47%;
 }
 
 .btn-chugoku-shikoku {
-  top: 66%;
-  left: 26%;
+  top: 65%;
+  left: 28%;
 }
 
 .btn-kyushu {
-  top: 85%;
-  left: 9%;
+  top: 84%;
+  left: 8%;
 }
 
 /* ========================================
@@ -153,7 +153,7 @@ body {
 
 /* 関東 */
 .btn-kanto {
-  --zoom-scale: 1.8;
+  --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: -58;
@@ -183,21 +183,21 @@ body {
 
 /* 中国・四国 */
 .btn-chugoku-shikoku {
-  --zoom-scale: 1.8;
+  --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 42;
-  --zoom-y: -65;
+  --zoom-y: -60;
   --zoom-duration: 1.2;
 }
 
 /* 九州 */
 .btn-kyushu {
-  --zoom-scale: 1.8;
+  --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 70;
-  --zoom-y: -70;
+  --zoom-y: -67;
   --zoom-duration: 1.2;
 }
 
@@ -305,7 +305,7 @@ body {
 
 .btn-nagano {
   top: 50%;
-  left: 62%;
+  left: 63%;
 }
 
 .btn-gifu {
@@ -380,7 +380,7 @@ body {
 }
 
 .btn-yamaguchi {
-  top: 31%;
+  top: 28%;
   left: 24%;
 }
 
@@ -390,7 +390,7 @@ body {
 }
 
 .btn-hiroshima {
-  top: 42%;
+  top: 40%;
   left: 36%;
 }
 
@@ -401,7 +401,7 @@ body {
 
 .btn-ehime {
   top: 63%;
-  left: 36%;
+  left: 32%;
 }
 
 .btn-tokushima {
@@ -411,7 +411,7 @@ body {
 
 .btn-kochi {
   top: 78%;
-  left: 36%;
+  left: 32%;
 }
 
 /* ========================================
@@ -419,16 +419,16 @@ body {
 ======================================== */
 .btn-oita {
   top: 28%;
-  left: 73%;
+  left: 74%;
 }
 
 .btn-fukuoka {
   top: 28%;
-  left: 56%;
+  left: 60%;
 }
 
 .btn-saga {
-  top: 12%;
+  top: 15%;
   left: 48%;
 }
 
@@ -439,12 +439,12 @@ body {
 
 .btn-miyazaki {
   top: 55%;
-  left: 73%;
+  left: 74%;
 }
 
 .btn-kumamoto {
   top: 55%;
-  left: 56%;
+  left: 60%;
 }
 
 .btn-kagoshima {
