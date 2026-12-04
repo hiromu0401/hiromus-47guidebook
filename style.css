@@ -173,27 +173,27 @@ body {
 
 /* 近畿 */
 .btn-kinki {
-  --zoom-scale: 2.1;
+  --zoom-scale: 2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 10;
-  --zoom-y: -85;
+  --zoom-y: -80;
   --zoom-duration: 1.2;
 }
 
 /* 中国・四国 */
 .btn-chugoku-shikoku {
-  --zoom-scale: 2.1;
+  --zoom-scale: 2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 55;
-  --zoom-y: -85;
+  --zoom-y: -78;
   --zoom-duration: 1.2;
 }
 
 /* 九州 */
 .btn-kyushu {
-  --zoom-scale: 2.1;
+  --zoom-scale: 2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 100;
@@ -343,16 +343,16 @@ body {
 
 .btn-hyogo {
   top: 36%;
-  left: 31%;
+  left: 29%;
 }
 
 .btn-mie {
-  top: 66%;
+  top: 68%;
   left: 72%;
 }
 
 .btn-nara {
-  top: 64%;
+  top: 68%;
   left: 57%;
 }
 
@@ -370,48 +370,48 @@ body {
    chugoku_shikoku.html 県ボタンの位置
 ======================================== */
 .btn-tottori {
-  top: 22%;
-  left: 70%;
+  top: 24%;
+  left: 68%;
 }
 
 .btn-shimane {
-  top: 22%;
-  left: 47%;
+  top: 24%;
+  left: 48%;
 }
 
 .btn-yamaguchi {
   top: 31%;
-  left: 35%;
+  left: 24%;
 }
 
 .btn-okayama {
-  top: 40%;
-  left: 70%;
+  top: 41%;
+  left: 68%;
 }
 
 .btn-hiroshima {
-  top: 40%;
-  left: 35%;
+  top: 41%;
+  left: 36%;
 }
 
 .btn-kagawa {
   top: 63%;
-  left: 65%;
+  left: 68%;
 }
 
 .btn-ehime {
   top: 63%;
-  left: 42%;
+  left: 36%;
 }
 
 .btn-tokushima {
   top: 78%;
-  left: 65%;
+  left: 68%;
 }
 
 .btn-kochi {
   top: 78%;
-  left: 42%;
+  left: 36%;
 }
 
 /* ========================================
