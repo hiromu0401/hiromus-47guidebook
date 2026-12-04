@@ -153,11 +153,11 @@ body {
 
 /* 関東 */
 .btn-kanto {
-  --zoom-scale: 2.3;
+  --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: -65;
-  --zoom-y: -70;
+  --zoom-x: -68;
+  --zoom-y: -65;
   --zoom-duration: 1.2;
 }
 
@@ -177,7 +177,7 @@ body {
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 10;
-  --zoom-y: -80;
+  --zoom-y: -60;
   --zoom-duration: 1.2;
 }
 
@@ -186,8 +186,8 @@ body {
   --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 55;
-  --zoom-y: -78;
+  --zoom-x: 50;
+  --zoom-y: -65;
   --zoom-duration: 1.2;
 }
 
@@ -196,8 +196,8 @@ body {
   --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 100;
-  --zoom-y: -90;
+  --zoom-x: 80;
+  --zoom-y: -80;
   --zoom-duration: 1.2;
 }
 
