@@ -156,8 +156,8 @@ body {
   --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: -63;
-  --zoom-y: -65;
+  --zoom-x: -68;
+  --zoom-y: -60;
   --zoom-duration: 1.2;
 }
 
@@ -173,7 +173,7 @@ body {
 
 /* 近畿 */
 .btn-kinki {
-  --zoom-scale: 1.8;
+  --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 10;
@@ -186,7 +186,7 @@ body {
   --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 48;
+  --zoom-x: 50;
   --zoom-y: -75;
   --zoom-duration: 1.2;
 }
@@ -196,7 +196,7 @@ body {
   --zoom-scale: 2.2;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 85;
+  --zoom-x: 88;
   --zoom-y: -78;
   --zoom-duration: 1.2;
 }
@@ -210,17 +210,17 @@ body {
 }
 
 .btn-aomori {
-  top: 45%;
+  top: 48%;
   left: 50%;
 }
 
 .btn-akita {
-  top: 67%;
+  top: 60%;
   left: 35%;
 }
 
 .btn-iwate {
-  top: 67%;
+  top: 60%;
   left: 62%;
 }
 
@@ -419,12 +419,12 @@ body {
 ======================================== */
 .btn-oita {
   top: 28%;
-  left: 77%;
+  left: 76%;
 }
 
 .btn-fukuoka {
   top: 28%;
-  left: 57%;
+  left: 58%;
 }
 
 .btn-saga {
@@ -439,12 +439,12 @@ body {
 
 .btn-miyazaki {
   top: 55%;
-  left: 77%;
+  left: 76%;
 }
 
 .btn-kumamoto {
   top: 55%;
-  left: 57%;
+  left: 58%;
 }
 
 .btn-kagoshima {
@@ -453,7 +453,7 @@ body {
 }
 
 .btn-okinawa {
-  top: 89%;
+  top: 90%;
   left: 25%;
 }
 
