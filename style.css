@@ -177,7 +177,7 @@ body {
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 10;
-  --zoom-y: -75;
+  --zoom-y: -73;
   --zoom-duration: 1.2;
 }
 
@@ -333,7 +333,7 @@ body {
 ======================================== */
 .btn-shiga {
   top: 38%;
-  left: 65%;
+  left: 64%;
 }
 
 .btn-kyoto {
