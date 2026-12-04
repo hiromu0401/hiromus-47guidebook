@@ -173,7 +173,7 @@ body {
 
 /* 近畿 */
 .btn-kinki {
-  --zoom-scale: 2;
+  --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 10;
@@ -183,7 +183,7 @@ body {
 
 /* 中国・四国 */
 .btn-chugoku-shikoku {
-  --zoom-scale: 2;
+  --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 55;
@@ -193,7 +193,7 @@ body {
 
 /* 九州 */
 .btn-kyushu {
-  --zoom-scale: 2;
+  --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 100;
@@ -290,7 +290,7 @@ body {
 
 .btn-toyama {
   top: 26%;
-  left: 45%;
+  left: 46%;
 }
 
 .btn-ishikawa {
@@ -310,7 +310,7 @@ body {
 
 .btn-gifu {
   top: 50%;
-  left: 45%;
+  left: 46%;
 }
 
 .btn-yamanashi {
@@ -319,13 +319,13 @@ body {
 }
 
 .btn-shizuoka {
-  top: 78%;
+  top: 81%;
   left: 65%;
 }
 
 .btn-aichi {
   top: 75%;
-  left: 45%;
+  left: 46%;
 }
 
 /* ========================================
@@ -418,43 +418,43 @@ body {
    kyushu.html 県ボタンの位置
 ======================================== */
 .btn-oita {
-  top: 24%;
-  left: 65%;
+  top: 27%;
+  left: 75%;
 }
 
 .btn-fukuoka {
-  top: 24%;
-  left: 49%;
+  top: 27%;
+  left: 64%;
 }
 
 .btn-saga {
   top: 8%;
-  left: 43%;
+  left: 47%;
 }
 
 .btn-nagasaki {
-  top: 24%;
+  top: 27%;
   left: 36%;
 }
 
 .btn-miyazaki {
   top: 54%;
-  left: 65%;
+  left: 75%;
 }
 
 .btn-kumamoto {
   top: 54%;
-  left: 49%;
+  left: 64%;
 }
 
 .btn-kagoshima {
   top: 78%;
-  left: 55%;
+  left: 70%;
 }
 
 .btn-okinawa {
   top: 87%;
-  left: 22%;
+  left: 25%;
 }
 
 /* ========================================
