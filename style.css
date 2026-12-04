@@ -177,7 +177,7 @@ body {
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 10;
-  --zoom-y: -60;
+  --zoom-y: -75;
   --zoom-duration: 1.2;
 }
 
@@ -211,7 +211,7 @@ body {
 
 .btn-aomori {
   top: 48%;
-  left: 50%;
+  left: 49%;
 }
 
 .btn-akita {
@@ -230,8 +230,8 @@ body {
 }
 
 .btn-fukushima {
-  top: 90%;
-  left: 48%;
+  top: 91%;
+  left: 49%;
 }
 
 .btn-yamagata {
@@ -332,17 +332,17 @@ body {
    kinki.html 府県ボタンの位置
 ======================================== */
 .btn-shiga {
-  top: 36%;
-  left: 63%;
+  top: 38%;
+  left: 65%;
 }
 
 .btn-kyoto {
-  top: 36%;
+  top: 34%;
   left: 48%;
 }
 
 .btn-hyogo {
-  top: 36%;
+  top: 38%;
   left: 30%;
 }
 
@@ -352,12 +352,12 @@ body {
 }
 
 .btn-nara {
-  top: 68%;
+  top: 66%;
   left: 57%;
 }
 
 .btn-osaka {
-  top: 59%;
+  top: 58%;
   left: 45%;
 }
 
