@@ -173,20 +173,20 @@ body {
 
 /* 近畿 */
 .btn-kinki {
-  --zoom-scale: 2.5;
+  --zoom-scale: 2.3;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 10;
-  --zoom-y: -90;
+  --zoom-y: -85;
   --zoom-duration: 1.2;
 }
 
 /* 中国・四国 */
 .btn-chugoku-shikoku {
-  --zoom-scale: 2.5;
+  --zoom-scale: 2.3;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 60;
+  --zoom-x: 55;
   --zoom-y: -85;
   --zoom-duration: 1.2;
 }
@@ -196,7 +196,7 @@ body {
   --zoom-scale: 2.5;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 90;
+  --zoom-x: 100;
   --zoom-y: -90;
   --zoom-duration: 1.2;
 }
