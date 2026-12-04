@@ -156,8 +156,8 @@ body {
   --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: -68;
-  --zoom-y: -65;
+  --zoom-x: -58;
+  --zoom-y: -55;
   --zoom-duration: 1.2;
 }
 
@@ -186,7 +186,7 @@ body {
   --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 50;
+  --zoom-x: 42;
   --zoom-y: -65;
   --zoom-duration: 1.2;
 }
@@ -196,8 +196,8 @@ body {
   --zoom-scale: 1.8;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
-  --zoom-x: 80;
-  --zoom-y: -80;
+  --zoom-x: 70;
+  --zoom-y: -70;
   --zoom-duration: 1.2;
 }
 
@@ -247,17 +247,17 @@ body {
 ======================================== */
 .btn-ibaraki {
   top: 32%;
-  left: 69%;
+  left: 68%;
 }
 
 .btn-tochigi {
   top: 32%;
-  left: 48%;
+  left: 49%;
 }
 
 .btn-gunma {
   top: 32%;
-  left: 29%;
+  left: 28%;
 }
 
 .btn-chiba {
@@ -295,7 +295,7 @@ body {
 
 .btn-ishikawa {
   top: 10%;
-  left: 32%;
+  left: 33%;
 }
 
 .btn-fukui {
@@ -371,7 +371,7 @@ body {
 ======================================== */
 .btn-tottori {
   top: 24%;
-  left: 68%;
+  left: 69%;
 }
 
 .btn-shimane {
@@ -385,18 +385,18 @@ body {
 }
 
 .btn-okayama {
-  top: 41%;
-  left: 68%;
+  top: 42%;
+  left: 69%;
 }
 
 .btn-hiroshima {
-  top: 41%;
+  top: 42%;
   left: 36%;
 }
 
 .btn-kagawa {
   top: 63%;
-  left: 68%;
+  left: 69%;
 }
 
 .btn-ehime {
@@ -406,7 +406,7 @@ body {
 
 .btn-tokushima {
   top: 78%;
-  left: 68%;
+  left: 69%;
 }
 
 .btn-kochi {
@@ -418,38 +418,38 @@ body {
    kyushu.html 県ボタンの位置
 ======================================== */
 .btn-oita {
-  top: 27%;
-  left: 75%;
+  top: 28%;
+  left: 73%;
 }
 
 .btn-fukuoka {
-  top: 27%;
-  left: 64%;
+  top: 28%;
+  left: 56%;
 }
 
 .btn-saga {
-  top: 8%;
-  left: 47%;
+  top: 12%;
+  left: 48%;
 }
 
 .btn-nagasaki {
-  top: 27%;
+  top: 28%;
   left: 36%;
 }
 
 .btn-miyazaki {
-  top: 54%;
-  left: 75%;
+  top: 55%;
+  left: 73%;
 }
 
 .btn-kumamoto {
-  top: 54%;
-  left: 64%;
+  top: 55%;
+  left: 56%;
 }
 
 .btn-kagoshima {
-  top: 78%;
-  left: 70%;
+  top: 76%;
+  left: 67%;
 }
 
 .btn-okinawa {
