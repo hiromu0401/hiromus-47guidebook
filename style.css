@@ -284,43 +284,47 @@ body {
    chubu.html 県ボタンの位置
 ======================================== */
 .btn-niigata {
-  top: 10%;
-  left: 15%;
+  top: 21%;
+  left: 70%;
 }
 
 .btn-toyama {
-  top: 21%;
-  left: 15%;
+  top: 27%;
+  left: 47%;
 }
 
 .btn-ishikawa {
-  top: 32%;
-  left: 15%;
+  top: 12%;
+  left: 26%;
 }
 
 .btn-fukui {
-  top: 43%;
-  left: 15%;
+  top: 45%;
+  left: 20%;
 }
 
 .btn-nagano {
-  top: 54%;
-  left: 15%;
+  top: 50%;
+  left: 58%;
 }
 
 .btn-gifu {
-  top: 65%;
-  left: 15%;
+  top: 50%;
+  left: 45%;
 }
 
 .btn-yamanashi {
-  top: 76%;
-  left: 15%;
+  top: 70%;
+  left: 65%;
 }
 
+.btn-sizuoka {
+  top: 78%;
+  left: 60%;
+}
 .btn-aichi {
-  top: 87%;
-  left: 15%;
+  top: 78%;
+  left: 45%;
 }
 
 /* ========================================
