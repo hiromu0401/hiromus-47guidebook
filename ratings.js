@@ -2,6 +2,7 @@
    47都道府県 おすすめ度自動取得
 
    ・各HTMLの星画像ファイル名から評価を抽出
+   ・0～5点、0.5刻みの評価に対応
    ・本文用の星画像を優先
    ・画像が存在しない場合は0点
    ・HTMLが存在しない場合も0点
@@ -13,9 +14,6 @@
 
   /* ========================================
      47都道府県のHTMLファイル一覧
-
-     新しい県を作成した場合は、
-     このファイル名に合わせて保存してください。
   ======================================== */
 
   const prefectureFiles = {
@@ -84,8 +82,16 @@
   /* ========================================
      星画像のファイル名から評価を抽出
 
+     対応する評価：
+     0 / 0.5 / 1 / 1.5 / 2 / 2.5
+     3 / 3.5 / 4 / 4.5 / 5
+
+     例：
+     星2.5_本文.png → 2.5
+     星2.5_タイトル.png → 2.5
      星4.5_本文.png → 4.5
-     星5_タイトル.png → 5
+     星5_本文.png → 5
+
      形式が一致しなければ null
   ======================================== */
 
@@ -102,10 +108,12 @@
       fileName = decodeURIComponent(
         url.pathname.split("/").pop()
       );
+
     } catch (error) {
       return null;
     }
 
+    // 星0～星5、0.5刻みの画像に対応
     const match = fileName.match(
       /^星([0-5](?:\.5)?)_(本文|タイトル)\.png$/
     );
@@ -118,6 +126,7 @@
 
     // 0～5点、0.5刻みのみ有効
     if (
+      !Number.isFinite(rating) ||
       rating < 0 ||
       rating > 5 ||
       !Number.isInteger(rating * 2)
@@ -142,18 +151,26 @@
       htmlDocument.querySelectorAll("img[src]")
     );
 
-    // 本文用を優先
+    // 本文用の星画像を優先
     const bodyImage = images.find(image => {
       const src = image.getAttribute("src");
       const rating = extractRating(src);
 
-      return (
-        rating !== null &&
-        decodeURIComponent(
-          new URL(src, htmlDocument.baseURI)
+      if (rating === null) {
+        return false;
+      }
+
+      try {
+        const fileName = decodeURIComponent(
+          new URL(src, document.baseURI)
             .pathname.split("/").pop()
-        ).endsWith("_本文.png")
-      );
+        );
+
+        return fileName.endsWith("_本文.png");
+
+      } catch (error) {
+        return false;
+      }
     });
 
     if (bodyImage) {
@@ -184,6 +201,7 @@
       });
 
       return response.ok;
+
     } catch (error) {
       return false;
     }
@@ -210,6 +228,7 @@
         document.body.dataset.prefecture === prefectureId
       ) {
         htmlDocument = document;
+
       } else {
         const response = await fetch(pageUrl);
 
