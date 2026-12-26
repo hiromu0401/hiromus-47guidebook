@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>埼玉県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="saitama">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦埼玉県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">巾着田曼珠沙華公園</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星3_タイトル.png"
+          alt="おすすめ度3"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_埼玉県.png"
+          alt="埼玉県・巾着田曼珠沙華公園の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/青柄シャツむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- 自然タイプアイコン -->
+        <img
+          src="./images/自然タイプアイコン.png"
+          alt="自然タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          一面を深紅に染める、500万本の彼岸花
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          埼玉県日高市の「巾着田」は、秋になると約500万本もの曼珠沙華(彼岸花)が咲き誇る、日本最大級の彼岸花群生地。<br>
+          清流・高麗川の蛇行によって形成された巾着袋のような地形が名前の由来で、その内側に広がる約3.4ヘクタールの群生地が、例年9月中旬から10月上旬にかけて一面真紅に染め上げられる。木々の間を埋め尽くすように咲く彼岸花は、まるで森全体に赤い絨毯を敷き詰めたかのように幻想的な美しさを誇る。<br>
+          見頃に合わせて開催される「巾着田曼珠沙華まつり」では、地元グルメや特産品の出店も楽しめる。木漏れ日が差し込む森の中を散策しながら、秋の訪れとともに現れる深紅の花景色を、心ゆくまで堪能してほしい。
+        </p>
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>埼玉県日高市高麗本郷14-3</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3232.701764040286!2d139.30888261744383!3d35.88082480000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601929005ffdd79d%3A0xfbfcbd8a54e503ce!2z5be-552A55Sw5pu854-g5rKZ6I-v5YWs5ZySIOOBteOCjOOBguOBhOW6g-WgtA!5e0!3m2!1sja!2sjp!4v1798284238996!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星3_本文.png"
+            alt="おすすめ度3"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./kanto.html" class="back-btn" data-fade-link>
+          関東ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
