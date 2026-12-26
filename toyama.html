@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>富山県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="toyama">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦富山県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">富岩運河環水公園</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星3.5_タイトル.png"
+          alt="おすすめ度3.5"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_富山県.png"
+          alt="富山県・富岩運河環水公園の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/つぎはぎジャケットむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/施設タイプアイコン.png"
+          alt="施設タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          運河に映る近代建築、自然と都市が調和する憩いの場
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          富山県富山市に位置する「富岩運河環水公園」は、かつて物流に利用されていた富岩運河の一部を再整備した、水と緑が調和する美しい親水公園。<br>
+          公園のシンボルは、運河に架かる二つの展望塔を備えた「天門橋」。展望塔からは公園全体や富山市街、晴れた日には雄大な立山連峰を一望できる。特に日没後には、美しくライトアップされた天門橋や周囲の街明かりが静かな水面に映り込み、昼間とは一変した幻想的な光景が広がる。<br>
+          また、公園周辺には「世界一美しい」と称されたことでも知られるスターバックスや美術館、結婚式場などの洗練された施設が点在している。水と緑が織りなすのどかな自然風景と、近代的な建築が美しく調和し、都市の中心部にありながら穏やかな時間が流れる、富山ならではの憩いの場となっている。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>富山県富山市湊入船町1</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3198.5488831837915!2d137.21243289999998!3d36.709376899999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff79a0c9f0ead31%3A0xa22b4d88da54f6f3!2z5a-M5bKp6YGL5rKz55Kw5rC05YWs5ZyS!5e0!3m2!1sja!2sjp!4v1798286540862!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星3.5_本文.png"
+            alt="おすすめ度3.5"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./chubu.html" class="back-btn" data-fade-link>
+          中部ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
