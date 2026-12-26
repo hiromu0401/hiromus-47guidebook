@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>福岡県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="fukuoka">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦福岡県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">門司港</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星3_タイトル.png"
+          alt="おすすめ度3"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_福岡県.png"
+          alt="福岡県・門司港の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/赤柄シャツむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/施設タイプアイコン.png"
+          alt="施設タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          大正ロマン薫る港町から、海底を歩いて本州へ渡る旅
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          福岡県北九州市に位置する「門司港」は、関門海峡に面した、明治・大正時代の面影を色濃く残す港町。<br>
+          かつて国際貿易港として栄えた歴史を持ち、現在も洋風建築の美しい「門司港駅」や「旧門司三井倶楽部」など、当時の繁栄を物語る建物が数多く残されている。歴史的建造物が立ち並ぶ「門司港レトロ」では、海峡を行き交う船を眺めながら、ノスタルジックな街並みの散策を楽しめる。<br>
+          そんな門司港のもう一つの魅力が、対岸の山口県下関市まで歩いて渡れる「関門トンネル人道」。関門海峡の海底に造られた全長780mの歩行者用トンネルで、なんと徒歩約15分で九州から本州へ渡ることができる。エレベーターで地下約60mまで降りると、海の下とは思えないほど真っすぐな通路が続き、その中ほどには福岡県と山口県の県境が現れる。海底で県境をまたぐという、ほかではなかなか味わえない体験が待っている。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>福岡県北九州市門司区門司</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.2137003872645!2d130.9630656!3d33.9613464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x354397d758622555%3A0xaa10450960848858!2z44CSODAxLTA4NTUg56aP5bKh55yM5YyX5Lmd5bee5biC6ZaA5Y-45Yy66ZaA5Y-46Zai6ZaA44OI44Oz44ON44Or5Lq66YGT5YWl5Y-j!5e0!3m2!1sja!2sjp!4v1798293311541!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星3_本文.png"
+            alt="おすすめ度3"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./kyushu.html" class="back-btn" data-fade-link>
+          九州ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
