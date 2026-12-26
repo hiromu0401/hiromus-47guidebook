@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>京都府 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="kyoto">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦京都府のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">天橋立</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星4_タイトル.png"
+          alt="おすすめ度4"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_京都府.png"
+          alt="京都府・天橋立の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/革ジャンむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/自然タイプアイコン.png"
+          alt="自然タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          海を分かつ白砂青松の架け橋、鋸歯状でもなお美しい日本三景
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          京都府宮津市に位置する「天橋立」は、宮城県の松島、広島県の宮島と並ぶ「日本三景」の一つに数えられる、日本を代表する景勝地。宮津湾と阿蘇海を隔てるように伸びる全長約3.6kmの砂州には、約5,000本もの松が生い茂り、紺碧の海を二つに分かつ巨大な天然の架け橋を形成している。<br>
+          数千年もの歳月をかけて自然が生み出したこの地形は、古くからその美しさが称えられてきた。しかし、昭和に入ると海岸の侵食が進み、砂浜を守るために設置された突堤によって、かつて滑らかだった海岸線は鋸歯状のギザギザした姿へと変化。それでもなお、白砂と青松が織りなす壮大な景観は、日本三景にふさわしい「白砂青松」の美しさを誇っている。<br>
+          最大の見どころは、高台の「天橋立ビューランド」から一望する絶景。細長く伸びる松林が天に舞い上がる龍のように見えることから「飛龍観」と呼ばれ、股の間から逆さに眺める「股のぞき」も名物となっている。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>京都府宮津市文珠437</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3246.070723227783!2d135.17915671744382!3d35.55195550000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5fff9139d014fdeb%3A0x887258de2a32f66a!2z5aSp5qmL56uL44OT44Ol44O844Op44Oz44OJ!5e0!3m2!1sja!2sjp!4v1798289484043!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星4_本文.png"
+            alt="おすすめ度4"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./kinki.html" class="back-btn" data-fade-link>
+          近畿ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
