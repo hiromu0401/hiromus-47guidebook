@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山梨県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="yamanashi">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦山梨県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">忍野八海</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星4_タイトル.png"
+          alt="おすすめ度4"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_山梨県.png"
+          alt="山梨県・忍野八海の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/つぎはぎジャケットむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- 自然タイプアイコン -->
+        <img
+          src="./images/自然タイプアイコン.png"
+          alt="自然タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          富士の大地が磨き上げた、透き通る青を湛える湧水池
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          山梨県忍野村の富士山麓に位置する「忍野八海」は、富士山の伏流水などを水源とする8つの湧水池からなる、国の天然記念物に指定された名水の里。2013年には、富士山の世界文化遺産を構成する資産の一つとして登録されている。<br>
+          富士山に降り積もった雪や雨は、長い年月をかけて地中に浸透し、清らかな水となって地表に湧き出す。その水は驚くほど透明度が高く、池の底までくっきりと見渡せる。なかでも代表的な「湧池」では、深い水底が鮮やかな青色に輝き、吸い込まれそうなほど神秘的な光景が広がる。<br>
+          また、周囲には茅葺き屋根の建物や水車が点在し、晴れた日には雄大な富士山を背景に、古き良き日本の原風景を楽しむこともできる。清らかな湧水と日本の伝統的な景観が調和する忍野八海は、自然の美しさとどこか懐かしい風情を同時に味わえる、富士山麓ならではの名所である。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>山梨県南都留郡忍野村忍草</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3249.786996342192!2d138.8324749!3d35.46006740000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601966859f99842b%3A0x163aa46bb0af9f71!2z5b-N6YeO5YWr5rW3!5e0!3m2!1sja!2sjp!4v1798285435997!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星4_本文.png"
+            alt="おすすめ度4"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./chubu.html" class="back-btn" data-fade-link>
+          中部ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
