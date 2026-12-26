@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神奈川県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="kanagawa">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦神奈川県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">報国寺</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星3_タイトル.png"
+          alt="おすすめ度3"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_神奈川県.png"
+          alt="神奈川県・報国寺の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/青柄シャツむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- 自然タイプアイコン -->
+        <img
+          src="./images/歴史・文化タイプアイコン.png"
+          alt="歴史・文化タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          天高く伸びる竹林に包まれる、古都鎌倉の禅寺
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          神奈川県鎌倉市に位置する「報国寺」は、境内に約2,000本もの孟宗竹が群生することから、別名「竹の寺」として親しまれる禅寺。<br>
+          本堂の奥に広がる「竹の庭」では、天高く伸びる竹が視界いっぱいに立ち並び、足元には苔むした石灯籠や石畳が広がる。竹の葉の隙間から差し込む柔らかな木漏れ日と、風に揺れる葉音が織りなす光景は、まるで都会の喧騒から切り離されたかのような静寂と幻想的な美しさに満ちている。<br>
+          また、竹林の奥にある茶席「休耕庵」では、目の前に広がる竹の庭を眺めながら、抹茶と干菓子を味わうこともできる。凛とした竹林に囲まれ、風の音に耳を傾けながら過ごすひとときは、古都鎌倉ならではの風情を存分に感じられる贅沢な時間となる。
+        </p>
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>神奈川県鎌倉市浄明寺2-7-4</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3255.4360408032007!2d139.5670492174438!3d35.31999210000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018442d28cbf7a7%3A0x72746d1149c32ef7!2z5aCx5Zu95a-6!5e0!3m2!1sja!2sjp!4v1798285036233!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星3_本文.png"
+            alt="おすすめ度3"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./kanto.html" class="back-btn" data-fade-link>
+          関東ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
