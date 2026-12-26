@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>徳島県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="tokushima">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦徳島県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">大塚国際美術館</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星4.5_タイトル.png"
+          alt="おすすめ度4.5"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_徳島県.png"
+          alt="徳島県・大塚国際美術館の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/花柄ベストむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/施設タイプアイコン.png"
+          alt="施設タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          山を丸ごと掘り抜いた、巨大美術館に集う世界の名画たち
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          徳島県鳴門市に位置する「大塚国際美術館」は、山を大規模に掘削して建設された、日本最大級の巨大美術館。建物の大部分が山の内部に収められており、地下3階から地上2階までの5層にわたる鑑賞ルートは全長約4kmにも及ぶ。<br>
+          また、この美術館に展示されているのは、特殊な陶板技術によって原寸大で再現された1,000点以上の世界の名画。ゴッホの「ヒマワリ」やダ・ヴィンチの「最後の晩餐」、ムンクの「叫び」など、誰もが一度は目にしたことのある名画が次々に登場し、間近で鑑賞できることに加え、写真撮影も可能。世界中の美術館に散らばる名画を、日本に居ながら至近距離で楽しめるという、他の美術館では味わえない贅沢な体験が待っている。<br>
+          一般的な美術館では、知らない作品ばかりで退屈してしまう人でも、ここでは親しみを持って鑑賞を楽しめる。美術鑑賞の新たな楽しさを発見できる場所として、普段は美術館に足を運ばない人にもぜひ訪れてほしい。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>徳島県鳴門市鳴門町土佐泊浦福池65-1</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3298.6332505758255!2d134.6379821!3d34.2323817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3553614c2f370d1b%3A0x78d1b5a470e75961!2z5aSn5aGa5Zu96Zqb576O6KGT6aSo!5e0!3m2!1sja!2sjp!4v1798292723658!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星4.5_本文.png"
+            alt="おすすめ度4.5"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./chugoku_shikoku.html" class="back-btn" data-fade-link>
+          中国・四国ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
