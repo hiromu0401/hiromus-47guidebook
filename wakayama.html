@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>和歌山県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="wakayama">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦和歌山県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">那智の滝</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星4.5_タイトル.png"
+          alt="おすすめ度4.5"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_和歌山県.png"
+          alt="和歌山県・那智の滝の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/革ジャンむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/自然タイプアイコン.png"
+          alt="自然タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          落差133m、日本一の直瀑。熊野の霊山に轟く神宿る滝
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+         和歌山県那智勝浦町の深い山々に位置する「那智の滝」は、落差133mを誇る日本一の直瀑であり、日本三名瀑の一つ。2004年には「紀伊山地の霊場と参詣道」の一部として世界文化遺産に登録されている。<br>
+          最大の特徴は、原始林に囲まれた断崖から一気に流れ落ちる、圧倒的な迫力の水柱。その水量は毎秒約1トンにも及び、滝壺に激しく打ち付ける轟音と舞い上がる水しぶきが、訪れる人々を圧倒する。また、那智の滝は古くから滝そのものが神として崇められてきた珍しい場所でもあり、滝の麓に鎮座する「飛瀧神社」では、現在も目の前に流れ落ちる巨大な滝そのものを御神体として祀っている。<br>
+          さらに、近隣の「青岸渡寺」に建つ朱色の三重塔と、背後にそびえる那智の滝が織りなす景観も見逃せない。鮮やかな朱色の塔と、深緑の山肌を切り裂くように流れ落ちる白い滝のコントラストは、まさに日本の自然美と伝統文化が融合した絶景だ。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>和歌山県東牟婁郡那智勝浦町那智山</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3320.2982908652757!2d135.8876081!3d33.6753396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60063ff3e5499ef9%3A0xd77c438c6c730e36!2z6YKj5pm644Gu5rud!5e0!3m2!1sja!2sjp!4v1798290389208!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星4.5_本文.png"
+            alt="おすすめ度4.5"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./kinki.html" class="back-btn" data-fade-link>
+          近畿ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
