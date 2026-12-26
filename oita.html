@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大分県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="oita">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦大分県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">城島高原パーク</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星3_タイトル.png"
+          alt="おすすめ度3"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_大分県.png"
+          alt="大分県・城島高原パークの風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/赤柄シャツむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/施設タイプアイコン.png"
+          alt="施設タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          6万本の木材が生み出す轟音と絶叫、日本初の木製ジェットコースター
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          大分県別府市の由布岳南麓に広がる「城島高原パーク」は、標高約650mの豊かな自然に囲まれた高原の遊園地。<br>
+          絶叫マシンから家族向けのアトラクションまで、多彩な乗り物が揃うなか、ひときわ異彩を放つのが、日本初の木製ジェットコースター「ジュピター」。1992年に誕生したこのコースターは、約6万本もの木材を組み上げて造られた、全長約1,600mの巨大な木造建築。最高時速は約90kmに達し、木製ならではの激しい振動と轟音を響かせながら、急降下や急カーブを駆け抜ける。<br>
+          さらに、城島高原パークは日本屈指の温泉地である別府と湯布院のほぼ中間に位置し、どちらからも車で約15分という好立地。地獄めぐりや湯布院の街歩き、名湯で心身を癒やした後は、高原の大自然に囲まれながら、迫力満点の絶叫体験を楽しんでみてはいかがだろうか。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>大分県別府市城島高原123</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3360.2193627176825!2d129.7366705687714!3d32.626981295288296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3515469d4b782379%3A0xa8d331536ecbeea4!2z56uv5bO2!5e0!3m2!1sja!2sjp!4v1798293722159!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星3_本文.png"
+            alt="おすすめ度3"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./kyushu.html" class="back-btn" data-fade-link>
+          九州ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
