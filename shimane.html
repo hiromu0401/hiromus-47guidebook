@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>島根県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="shimane">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦島根県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">温泉津温泉</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星4_タイトル.png"
+          alt="おすすめ度4"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_島根県.png"
+          alt="島根県・温泉津温泉の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/花柄ベストむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/温泉タイプアイコン.png"
+          alt="温泉タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          日本温泉協会が認めた最高評価の湯、世界遺産に湧く名湯
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          島根県大田市の「温泉津温泉」は、かつて石見銀山で採掘された銀の積出港として栄えた、歴史ある温泉街。2007年には世界文化遺産「石見銀山遺跡とその文化的景観」の一部として登録されている。<br>
+          なかでもおすすめなのが、日本温泉協会の天然温泉審査で全項目最高評価の「オール5」を獲得した共同浴場「薬師湯」。施設の裏手から自然に湧き出す約46℃の源泉を、そのままかけ流しで楽しめる。最大の特徴は、温泉成分が長い年月をかけて幾重にも堆積した、黄金色の独特な浴槽。自然が生み出したその造形は、まるで鍾乳石のようで、豊富な温泉成分を視覚的にも感じられる。<br>
+          また、温泉街には、古民家をリノベーションしたカフェや飲食店なども点在し、昔ながらの湯治文化と奥ゆかしい町並みを守りながらも、新たな息吹が静かに根づき始めている。その独特の風情も、温泉津温泉ならではの魅力である。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>島根県大田市温泉津町温泉津7</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1632.2071965331324!2d132.34847135872192!3d35.096362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x355a13d6a8104d87%3A0xba0e86314093f07f!2z6Jas5bir5rmv!5e0!3m2!1sja!2sjp!4v1798291492679!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星3.5_本文.png"
+            alt="おすすめ度3.5"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./chugoku_shikoku.html" class="back-btn" data-fade-link>
+          中国・四国ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
