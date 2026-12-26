@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>香川県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="hiroshima">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦香川県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">直島</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星3_タイトル.png"
+          alt="おすすめ度3"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_香川県.png"
+          alt="香川県・直島の風景"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/花柄ベストむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/自然タイプアイコン.png"
+          alt="自然タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          瀬戸内海に浮かぶ、世界が注目する現代アートの島
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          香川県の瀬戸内海に浮かぶ「直島」は、島の豊かな自然と現代アートが融合した、世界的に知られる芸術の島。島内には美術館や屋外アート、個性的な建築物が点在し、穏やかな海と昔ながらの集落が織りなす風景の中で、日常とは一味違う芸術体験を楽しめる。<br>
+          なかでも島のシンボルとして親しまれているのが、世界的芸術家・草間彌生による水玉模様のかぼちゃ。1994年に開催された現代美術展をきっかけに、海辺の突堤に黄色い「南瓜」が設置され、現在では島の玄関口である宮浦港にも赤い「赤かぼちゃ」が訪れる人々を迎えている。青い瀬戸内海を背景に鮮やかなかぼちゃが佇む光景は、直島ならではの風景。<br>
+          さらに、美術館と宿泊施設が一体となった「ベネッセハウス」をはじめ、島の至るところに芸術作品が散りばめられており、港や路地、海岸沿いを気の向くままに歩けば、何気ない風景の中でもアートとの出会いがあなたを待っている。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>香川県香川郡直島町宮浦2249-49</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13159.397444591365!2d133.9650505697754!3d34.455971600000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3553efd70e71e435%3A0x2dc254b8c8bf0a!2z6LWk44GL44G844Gh44KD!5e0!3m2!1sja!2sjp!4v1798292386560!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星3_本文.png"
+            alt="おすすめ度3"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./chugoku_shikoku.html" class="back-btn" data-fade-link>
+          中国・四国ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
