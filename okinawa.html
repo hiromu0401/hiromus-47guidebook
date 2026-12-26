@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沖縄県 | 47都道府県ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-kenmei" data-prefecture="okinawa">
+  <div class="page-wrapper">
+    <main class="content-box kenmei-content">
+
+      <!-- 都道府県のおすすめスポット -->
+      <div class="prefecture-heading">
+        <p>✦沖縄県のおすすめスポット✦</p>
+      </div>
+
+      <!-- 観光スポット名 -->
+      <h1 class="spot-title">ユニの浜</h1>
+
+      <!-- タイトル下のおすすめ度 -->
+      <div class="spot-title-rating">
+        <img
+          id="title-star-image"
+          src="./images/星4_タイトル.png"
+          alt="おすすめ度4"
+        >
+      </div>
+
+      <!-- 観光スポット画像＋キャラクター＋タイプアイコン -->
+      <div class="spot-image">
+
+        <!-- 観光スポット画像 -->
+        <img
+          src="./images/都道府県ページ_メイン画像_沖縄県.png"
+          alt="沖縄県・ユニの浜"
+          class="spot-photo"
+        >
+
+        <!-- キャラクターイラスト -->
+        <img
+          src="./images/赤柄シャツむう.png"
+          alt="むう"
+          class="spot-character"
+        >
+
+        <!-- タイプアイコン -->
+        <img
+          src="./images/自然タイプアイコン.png"
+          alt="自然タイプ"
+          class="spot-type-icon"
+        >
+      </div>
+
+      <!-- 観光スポット説明 -->
+      <div class="spot-description">
+
+        <!-- キャッチコピー -->
+        <h2 class="spot-catchcopy">
+          宮古ブルーと青空に取り残された、幻の砂浜
+        </h2>
+
+        <!-- 説明本文 -->
+        <p>
+          沖縄県宮古島の沖合に浮かぶ「ユニの浜」は、干潮時のみ海上に姿を現す、純白の砂でできた幻の島。周囲には「宮古ブルー」と称される透明度抜群の海が360度に広がり、エメラルドグリーンからコバルトブルーへと移り変わる鮮やかな色彩と、純白の砂浜が織りなす光景は、まさに南国の楽園そのもの。<br>
+          そんなユニの浜の絶景をさらに際立たせるのが、背景の青い海に悠然と架かる「伊良部大橋」。宮古島と伊良部島を結ぶ全長3,540mの巨大な橋は、離島同士を結ぶ橋としては日本最長を誇る。どこまでも広がる青い海と、そこに浮かぶ小さな白い砂浜、そして海上を貫く雄大な橋は、宮古島を象徴する絶景を生み出している<br>
+          また、ユニの浜へはカヤックなどでもアクセスでき、海上に浮かぶ幻の砂浜を目指して宮古ブルーの海を漕ぎ進む時間も、この場所ならではの魅力。目的地の美しさだけでなく、そこへ辿り着く道のりそのものが、沖縄ならではの特別な体験となる。
+      </div>
+
+      <!-- 住所 -->
+      <div class="spot-address">
+        <p>沖縄県宮古島市(海上)</p>
+      </div>
+
+      <!-- Googleマップ -->
+      <div class="spot-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.213590675818!2d125.24393241744386!3d24.78813870000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34f455005ed30ce9%3A0x6c8a3d3ea4a439c4!2z44Om44OL44Gu5rWc!5e0!3m2!1sja!2sjp!4v1798296263389!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Googleマップ下の区切り線 -->
+      <div class="spot-divider"></div>
+
+      <!-- おすすめ度＋全国ランキング -->
+      <div class="spot-rating">
+
+        <!-- 左側：おすすめ度 -->
+        <div class="rating-left">
+          <p class="spot-rating-label">おすすめ度</p>
+          <img
+            id="body-star-image"
+            src="./images/星4_本文.png"
+            alt="おすすめ度4"
+            class="spot-rating-image"
+          >
+        </div>
+
+        <!-- 右側：全国ランキング -->
+        <div class="rating-right">
+          <p class="ranking-label">全国ランキング</p>
+          <div class="ranking-number">
+            <span id="rank-number" class="rank-main">—</span>
+            <span class="rank-total">/47</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地方ページに戻る -->
+      <div class="page-back-area">
+        <a href="./kyushu.html" class="back-btn" data-fade-link>
+          九州ページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存のフェードアニメーション -->
+  <script src="./script.js"></script>
+
+  <!-- 星評価の自動取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- 全国ランキング自動計算 -->
+  <script src="./ranking.js"></script>
+
+</body>
+</html>
