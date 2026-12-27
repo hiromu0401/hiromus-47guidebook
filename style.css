@@ -129,14 +129,7 @@ body {
 }
 
 /* ========================================
-   地方選択時の拡大アニメーション設定
-
-   --zoom-scale：拡大倍率
-   --zoom-origin-x：拡大基準点の横位置
-   --zoom-origin-y：拡大基準点の縦位置
-   --zoom-x：横方向への移動量（%）
-   --zoom-y：縦方向への移動量（%）
-   --zoom-duration：拡大時間（秒）
+   地方選択時の拡大アニメーション
 ======================================== */
 
 /* 北海道・東北 */
@@ -185,7 +178,7 @@ body {
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 50;
-  --zoom-y: -75;
+  --zoom-y: -72;
   --zoom-duration: 1.2;
 }
 
@@ -208,9 +201,6 @@ body {
   padding-bottom: 14px;
 }
 
-/* ========================================
-   むうタビ！とは：横線付き見出し
-======================================== */
 .home-intro-heading {
   position: relative;
   display: flex;
@@ -220,7 +210,6 @@ body {
   margin-bottom: 10px;
 }
 
-/* 見出しの背後に横線を引く */
 .home-intro-heading::before {
   content: "";
   position: absolute;
@@ -233,50 +222,34 @@ body {
   z-index: 0;
 }
 
-/* ========================================
-   むうタビ！とは：臙脂色の見出し
-======================================== */
 .home-intro-title {
   position: relative;
   z-index: 1;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   width: 52%;
   min-width: 0;
-
   background-color: #A52035;
   color: #ffffff;
-
   border: 2.4px solid #A52035;
   border-radius: 32px;
-
-  /* region-btnと同じフォント */
   font-family: 'M PLUS Rounded 1c', sans-serif;
   font-size: clamp(11.2px, 4cqw, 20.8px);
   font-weight: 700;
   line-height: 1.2;
-
   padding: 10px 12px;
   text-align: center;
   white-space: nowrap;
 }
 
-/* ========================================
-   むうタビ！とは：紹介本文
-======================================== */
 .home-intro-description {
   width: 100%;
-
-  /* 既存の説明本文と同じフォント設定 */
   font-family: 'M PLUS Rounded 1c', sans-serif;
   font-size: clamp(14px, 3.8vw, 20px);
   font-weight: 400;
   line-height: 1.3;
   color: #222222;
-
   text-align: left;
   padding: 0 12px;
   overflow-wrap: anywhere;
@@ -287,7 +260,38 @@ body {
 }
 
 /* ========================================
-   hokkaido_tohoku.html 都道県ボタンの位置
+   index.html ランキングへのリンク
+======================================== */
+.home-ranking-link-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
+.home-ranking-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #A52035;
+  color: #ffffff;
+  border: 2.4px solid #A52035;
+  border-radius: 32px;
+  padding: 10px 20px;
+  font-size: clamp(14px, 3.8vw, 20px);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+
+.home-ranking-link:hover,
+.home-ranking-link:focus-visible {
+  opacity: 0.8;
+}
+
+/* ========================================
+   hokkaido_tohoku.html ボタンの位置
 ======================================== */
 .btn-hokkaido {
   top: 20%;
@@ -325,7 +329,7 @@ body {
 }
 
 /* ========================================
-   kanto.html 都県ボタンの位置
+   kanto.html ボタンの位置
 ======================================== */
 .btn-ibaraki {
   top: 32%;
@@ -363,7 +367,7 @@ body {
 }
 
 /* ========================================
-   chubu.html 県ボタンの位置
+   chubu.html ボタンの位置
 ======================================== */
 .btn-niigata {
   top: 24%;
@@ -411,7 +415,7 @@ body {
 }
 
 /* ========================================
-   kinki.html 府県ボタンの位置
+   kinki.html ボタンの位置
 ======================================== */
 .btn-shiga {
   top: 38%;
@@ -449,7 +453,7 @@ body {
 }
 
 /* ========================================
-   chugoku_shikoku.html 県ボタンの位置
+   chugoku_shikoku.html ボタンの位置
 ======================================== */
 .btn-tottori {
   top: 24%;
@@ -497,7 +501,7 @@ body {
 }
 
 /* ========================================
-   kyushu.html 県ボタンの位置
+   kyushu.html ボタンの位置
 ======================================== */
 .btn-oita {
   top: 28%;
@@ -549,7 +553,7 @@ body {
 }
 
 /* ========================================
-   四隅の装飾画像：共通設定
+   四隅の装飾画像
 ======================================== */
 .corner-decoration {
   position: absolute;
@@ -562,33 +566,26 @@ body {
   z-index: 1;
 }
 
-/* 左上 */
 .corner-top-left {
   top: 0;
   left: 0;
 }
 
-/* 右上 */
 .corner-top-right {
   top: 0;
   right: 0;
 }
 
-/* 左下 */
 .corner-bottom-left {
   bottom: 0;
   left: 0;
 }
 
-/* 右下 */
 .corner-bottom-right {
   bottom: 0;
   right: 0;
 }
 
-/* ========================================
-   地方ページの地図と見出し
-======================================== */
 .region-content-box .region-heading {
   position: relative;
   z-index: 3;
@@ -600,7 +597,7 @@ body {
 }
 
 /* ========================================
-   地方ページの見出し：共通
+   地方ページの見出し
 ======================================== */
 .region-heading {
   width: 100%;
@@ -616,36 +613,26 @@ body {
   line-height: 1.3;
 }
 
-/* ========================================
-   地方ページの見出し：地方別カラー
-======================================== */
-
-/* 北海道・東北 */
 .page-tohoku .region-heading p {
   color: #A52035;
 }
 
-/* 関東 */
 .page-kanto .region-heading p {
   color: #A52035;
 }
 
-/* 中部 */
 .page-chubu .region-heading p {
   color: #A52035;
 }
 
-/* 近畿 */
 .page-kinki .region-heading p {
   color: #A52035;
 }
 
-/* 中国・四国 */
 .page-chugoku-shikoku .region-heading p {
   color: #A52035;
 }
 
-/* 九州 */
 .page-kyushu .region-heading p {
   color: #A52035;
 }
@@ -910,6 +897,232 @@ body {
 }
 
 /* ========================================
+   ranking.html ランキングページ全体
+======================================== */
+.ranking-content {
+  padding: 16px 12px 24px;
+}
+
+.ranking-page-heading {
+  margin-bottom: 12px;
+}
+
+.ranking-page-heading .home-intro-title {
+  width: 72%;
+  font-size: clamp(15px, 4.3vw, 23px);
+  padding: 10px 8px;
+}
+
+.ranking-introduction {
+  font-size: clamp(12px, 3.3vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #333333;
+  text-align: center;
+  padding: 0 8px;
+  margin-bottom: 8px;
+}
+
+.ranking-summary {
+  font-size: 12px;
+  color: #777777;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ========================================
+   星評価ごとのセクション
+======================================== */
+.ranking-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+}
+
+.ranking-group {
+  width: 100%;
+}
+
+/* ========================================
+   セクション見出し
+======================================== */
+.ranking-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0 3px 8px;
+}
+
+.ranking-stars {
+  display: flex;
+  align-items: center;
+  width: 44%;
+  min-width: 0;
+}
+
+.ranking-stars-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.ranking-stars-image[hidden] {
+  display: none;
+}
+
+.ranking-stars-fallback {
+  color: #A52035;
+  font-size: clamp(15px, 4vw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ranking-stars-fallback[hidden] {
+  display: none;
+}
+
+.ranking-group-score {
+  color: #A52035;
+  font-size: clamp(13px, 3.6vw, 19px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ranking-group-rank {
+  margin-left: auto;
+  color: #A52035;
+  font-size: clamp(11px, 3vw, 15px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ========================================
+   星評価セクションの区切り線
+======================================== */
+.ranking-group-divider {
+  width: 100%;
+  height: 3px;
+  background-color: #A52035;
+  margin-bottom: 12px;
+}
+
+/* ========================================
+   都道府県カード：3列
+======================================== */
+.ranking-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 8px;
+  row-gap: 16px;
+  width: 100%;
+}
+
+/* ========================================
+   カード本体
+======================================== */
+.ranking-prefecture-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: opacity 0.15s;
+}
+
+.ranking-prefecture-card:hover,
+.ranking-prefecture-card:focus-visible {
+  opacity: 0.75;
+}
+
+/* ========================================
+   カードの観光写真
+======================================== */
+.ranking-card-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #F2F2F2;
+  border-radius: 3px;
+}
+
+.ranking-card-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ranking-card-photo[hidden] {
+  display: none;
+}
+
+/* 写真が取得できない場合 */
+.ranking-card-image.image-unavailable {
+  background-color: #F3E9EB;
+}
+
+/* ========================================
+   カード右下の観光タイプアイコン
+======================================== */
+.ranking-card-type {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 26%;
+  max-width: 42px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ========================================
+   都道府県名
+======================================== */
+.ranking-card-name {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: clamp(11px, 3.3vw, 16px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #A52035;
+  text-align: center;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   観光スポット名
+======================================== */
+.ranking-card-spot {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: clamp(9px, 2.5vw, 12px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #555555;
+  text-align: center;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   評価グループに該当県がない場合
+======================================== */
+.ranking-group-empty {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: #888888;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* ========================================
    戻るボタン共通
 ======================================== */
 .page-back-area {
@@ -961,6 +1174,19 @@ body {
     max-width: none;
     height: auto;
   }
+
+  .ranking-content {
+    padding: 14px 10px 20px;
+  }
+
+  .ranking-card-grid {
+    column-gap: 6px;
+    row-gap: 14px;
+  }
+
+  .ranking-card-type {
+    width: 28%;
+  }
 }
 
 @media (max-width: 360px) {
@@ -982,6 +1208,22 @@ body {
 
   .ranking-number {
     gap: 2px;
+  }
+
+  .ranking-card-grid {
+    column-gap: 5px;
+  }
+
+  .ranking-card-name {
+    font-size: 11px;
+  }
+
+  .ranking-card-spot {
+    font-size: 9px;
+  }
+
+  .ranking-group-heading {
+    gap: 5px;
   }
 }
 
@@ -1010,7 +1252,9 @@ body {
 ======================================== */
 @media (prefers-reduced-motion: reduce) {
   .region-btn,
-  .back-btn {
+  .back-btn,
+  .ranking-prefecture-card,
+  .home-ranking-link {
     transition: none;
   }
 }
