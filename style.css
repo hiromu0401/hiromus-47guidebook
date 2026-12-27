@@ -137,8 +137,6 @@ body {
    --zoom-x：横方向への移動量（%）
    --zoom-y：縦方向への移動量（%）
    --zoom-duration：拡大時間（秒）
-
-   ※全地方を個別に調整可能
 ======================================== */
 
 /* 北海道・東北 */
@@ -202,6 +200,93 @@ body {
 }
 
 /* ========================================
+   index.html むうタビ！紹介エリア
+======================================== */
+.home-introduction {
+  width: 100%;
+  margin-top: 16px;
+  padding-bottom: 14px;
+}
+
+/* ========================================
+   むうタビ！とは：横線付き見出し
+======================================== */
+.home-intro-heading {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* 見出しの背後に横線を引く */
+.home-intro-heading::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #A52035;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+/* ========================================
+   むうタビ！とは：臙脂色の見出し
+======================================== */
+.home-intro-title {
+  position: relative;
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52%;
+  min-width: 0;
+
+  background-color: #A52035;
+  color: #ffffff;
+
+  border: 2.4px solid #A52035;
+  border-radius: 32px;
+
+  /* region-btnと同じフォント */
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: clamp(11.2px, 4cqw, 20.8px);
+  font-weight: 700;
+  line-height: 1.2;
+
+  padding: 10px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ========================================
+   むうタビ！とは：紹介本文
+======================================== */
+.home-intro-description {
+  width: 100%;
+
+  /* 既存の説明本文と同じフォント設定 */
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: clamp(14px, 3.8vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #222222;
+
+  text-align: left;
+  padding: 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.home-intro-description p {
+  margin: 0;
+}
+
+/* ========================================
    hokkaido_tohoku.html 都道県ボタンの位置
 ======================================== */
 .btn-hokkaido {
@@ -241,9 +326,6 @@ body {
 
 /* ========================================
    kanto.html 都県ボタンの位置
-
-   初期状態：左側に縦並び
-   必要に応じてtop/leftを変更
 ======================================== */
 .btn-ibaraki {
   top: 32%;
