@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>むうタビ！ランキング</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="page-ranking">
+  <div class="page-wrapper">
+
+    <!-- 白いコンテンツボックス -->
+    <main class="content-box ranking-content">
+
+      <!-- ページタイトル -->
+      <div class="home-intro-heading ranking-page-heading">
+        <h1 class="home-intro-title">
+          むうタビ！ランキング
+        </h1>
+      </div>
+
+      <!-- 説明文 -->
+      <p class="ranking-introduction">
+        47都道府県を旅したむうが選ぶ、
+        本当におすすめしたい日本の絶景・観光スポット。
+      </p>
+
+      <!-- 件数表示 -->
+      <p id="ranking-summary" class="ranking-summary">
+        ランキングを読み込み中...
+      </p>
+
+      <!-- 星評価別のランキング一覧 -->
+      <div id="ranking-groups" class="ranking-groups">
+      </div>
+
+      <!-- メインページに戻る -->
+      <div class="page-back-area">
+        <a
+          href="./index.html"
+          class="back-btn"
+          data-fade-link
+        >
+          メインページに戻る
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- GSAPライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+  <!-- 既存ページ遷移 -->
+  <script src="./script.js"></script>
+
+  <!-- 47都道府県の評価・画像情報取得 -->
+  <script src="./ratings.js"></script>
+
+  <!-- ランキング一覧の自動生成 -->
+  <script src="./ranking-page.js"></script>
+
+</body>
+</html>
