@@ -193,7 +193,7 @@ body {
 
 /* 九州 */
 .btn-kyushu {
-  --zoom-scale: 2.2;
+  --zoom-scale: 2.5;
   --zoom-origin-x: 50%;
   --zoom-origin-y: 50%;
   --zoom-x: 88;
