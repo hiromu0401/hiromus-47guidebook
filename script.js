@@ -1,6 +1,12 @@
+
 /* ========================================
    47都道府県ガイド
    共通ページ遷移・アニメーション制御
+
+   ・通常フェード遷移
+   ・地方選択時の地図拡大
+   ・観光タイプアイコンからランキングへ遷移
+   ・ブラウザ戻る操作への対応
 ======================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -10,21 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
      共通要素
   ======================================== */
 
-  const pageWrapper = document.querySelector(".page-wrapper");
-  const mainMap = document.getElementById("main-map");
+  const pageWrapper =
+    document.querySelector(".page-wrapper");
 
-  // トップページにある6地方のボタン
-  const zoomRegionLinks = document.querySelectorAll(
-    ".zoom-region-link"
-  );
+  const mainMap =
+    document.getElementById("main-map");
 
-  // 通常のフェード遷移用リンク
-  const fadeLinks = document.querySelectorAll(
-    "[data-fade-link]"
-  );
+  const zoomRegionLinks =
+    document.querySelectorAll(
+      ".zoom-region-link"
+    );
 
-  // GSAPライブラリの読み込み確認
-  const hasGSAP = typeof window.gsap !== "undefined";
+  const hasGSAP =
+    typeof window.gsap !== "undefined";
 
   /* ========================================
      共通アニメーション設定
@@ -41,12 +45,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function startAnimation() {
     isAnimating = true;
-    document.body.classList.add("is-animating");
+
+    document.body.classList.add(
+      "is-animating"
+    );
   }
 
   function resetAnimation() {
     isAnimating = false;
-    document.body.classList.remove("is-animating");
+
+    document.body.classList.remove(
+      "is-animating"
+    );
   }
 
   /* ========================================
@@ -56,6 +66,141 @@ document.addEventListener("DOMContentLoaded", () => {
   function navigateTo(url) {
     window.location.href = url;
   }
+
+  /* ========================================
+     観光タイプの判定
+
+     タイプアイコンの
+     src / alt を確認する
+  ======================================== */
+
+  function detectSpotType(image) {
+    let source = [
+      image.getAttribute("src") || "",
+      image.getAttribute("alt") || ""
+    ].join(" ");
+
+    try {
+      source = decodeURIComponent(source);
+    } catch (error) {
+      // 元の文字列で判定する
+    }
+
+    if (/歴史|文化|史跡|寺社|伝統/.test(source)) {
+      return "culture";
+    }
+
+    if (/温泉/.test(source)) {
+      return "onsen";
+    }
+
+    if (/施設/.test(source)) {
+      return "facility";
+    }
+
+    if (/自然/.test(source)) {
+      return "nature";
+    }
+
+    return null;
+  }
+
+  /* ========================================
+     タイプの日本語ラベル
+  ======================================== */
+
+  const TYPE_LABELS = {
+    nature: "自然",
+    facility: "施設",
+    culture: "歴史・文化",
+    onsen: "温泉"
+  };
+
+  /* ========================================
+     県ページの観光タイプアイコンを
+     ランキングへのリンクに変換
+
+     HTML側の変更は不要
+  ======================================== */
+
+  function setupSpotTypeLinks() {
+    if (
+      !document.body.classList.contains(
+        "page-kenmei"
+      )
+    ) {
+      return;
+    }
+
+    const typeIcons =
+      document.querySelectorAll(
+        ".spot-type-icon"
+      );
+
+    typeIcons.forEach(icon => {
+
+      // すでにリンクなら二重に囲まない
+      if (icon.closest("a")) {
+        return;
+      }
+
+      const type = detectSpotType(icon);
+
+      // 未知のタイプはそのまま表示
+      if (!type) {
+        return;
+      }
+
+      // タイプ別ランキングのURL
+      const destination =
+        `./ranking.html?type=${type}`;
+
+      const link =
+        document.createElement("a");
+
+      link.href = destination;
+
+      link.className =
+        "spot-type-link";
+
+      // 通常のフェード遷移に対応
+      link.dataset.fadeLink = "";
+
+      link.setAttribute(
+        "aria-label",
+        `${TYPE_LABELS[type]}タイプのランキングを見る`
+      );
+
+      link.title =
+        `${TYPE_LABELS[type]}タイプのランキングを見る`;
+
+      // 画像の元の位置にリンクを挿入
+      const parent = icon.parentNode;
+
+      parent.insertBefore(link, icon);
+
+      // アイコンをリンクの中へ移動
+      link.appendChild(icon);
+    });
+  }
+
+  /* ========================================
+     タイプアイコンのリンク化を
+     通常リンク処理より先に実行
+  ======================================== */
+
+  setupSpotTypeLinks();
+
+  /* ========================================
+     フェード遷移用リンク取得
+
+     タイプアイコンのリンクも含まれる
+  ======================================== */
+
+  const fadeLinks =
+    document.querySelectorAll(
+      "[data-fade-link]"
+    );
 
   /* ========================================
      ページ読み込み時のフェードイン
@@ -79,15 +224,16 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========================================
      通常のフェード遷移
 
-     都道府県ページ
-     地方ページからメインページへ戻る
-     都道府県ページから地方ページへ戻る
+     ・地方ページ
+     ・都道府県ページ
+     ・ランキングページ
+     ・観光タイプアイコン
   ======================================== */
 
   fadeLinks.forEach(link => {
     link.addEventListener("click", event => {
 
-      // 修飾キーを使ったクリックなどは通常動作
+      // 修飾キー付き操作は標準動作
       if (
         event.ctrlKey ||
         event.metaKey ||
@@ -98,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // 別タブで開くリンクは対象外
+      // 別タブリンクは標準動作
       if (
         link.target &&
         link.target !== "_self"
@@ -108,7 +254,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       event.preventDefault();
 
-      // 二重クリック防止
       if (isAnimating) {
         return;
       }
@@ -117,13 +262,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
       startAnimation();
 
-      // GSAPが読み込まれていない場合
+      /* ========================================
+         GSAPがない場合
+      ======================================== */
+
       if (!hasGSAP || !pageWrapper) {
         navigateTo(destination);
         return;
       }
 
-      // 画面全体をフェードアウト
+      /* ========================================
+         フェードアウト後に遷移
+      ======================================== */
+
       gsap.to(pageWrapper, {
         opacity: 0,
         duration: FADE_DURATION,
@@ -137,13 +288,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ========================================
-     CSS変数の取得
-
-     地方ごとの拡大設定をCSSから取得
+     CSS数値取得
   ======================================== */
 
-  function getCSSNumber(element, property, defaultValue) {
-
+  function getCSSNumber(
+    element,
+    property,
+    defaultValue
+  ) {
     const value = getComputedStyle(element)
       .getPropertyValue(property)
       .trim();
@@ -155,8 +307,15 @@ document.addEventListener("DOMContentLoaded", () => {
       : defaultValue;
   }
 
-  function getCSSString(element, property, defaultValue) {
+  /* ========================================
+     CSS文字列取得
+  ======================================== */
 
+  function getCSSString(
+    element,
+    property,
+    defaultValue
+  ) {
     const value = getComputedStyle(element)
       .getPropertyValue(property)
       .trim();
@@ -165,11 +324,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     地方ごとの拡大アニメーション設定取得
+     地方の拡大設定取得
   ======================================== */
 
   function getZoomSettings(link) {
-
     return {
 
       scale: getCSSNumber(
@@ -212,14 +370,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     トップページ：地方選択時の拡大処理
+     トップページ：地方選択時の拡大
   ======================================== */
 
   zoomRegionLinks.forEach(link => {
 
     link.addEventListener("click", event => {
 
-      // 修飾キーを使ったクリックは通常動作
       if (
         event.ctrlKey ||
         event.metaKey ||
@@ -239,7 +396,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       event.preventDefault();
 
-      // 二重クリック防止
       if (isAnimating) {
         return;
       }
@@ -248,33 +404,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
       startAnimation();
 
-      // GSAPや地図が利用できない場合
       if (!hasGSAP || !mainMap || !pageWrapper) {
         navigateTo(destination);
         return;
       }
 
-      // 選択した地方のCSS設定を取得
       const zoom = getZoomSettings(link);
 
       /* ========================================
-         アニメーションのタイムライン
-
-         STEP1：地方ボタンをフェードアウト
+         STEP1：地方ボタンを消す
          STEP2：日本地図を拡大
-         STEP3：画面全体をフェードアウト
+         STEP3：画面全体を消す
          STEP4：ページ遷移
       ======================================== */
 
       const timeline = gsap.timeline({
-
         onComplete: () => {
           navigateTo(destination);
         }
-
       });
-
-      /* STEP1：地方ボタンを消す */
 
       timeline.to(
         zoomRegionLinks,
@@ -285,8 +433,6 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         0
       );
-
-      /* STEP2：日本地図の拡大 */
 
       timeline.to(
         mainMap,
@@ -305,8 +451,6 @@ document.addEventListener("DOMContentLoaded", () => {
         0
       );
 
-      /* STEP3：画面全体をフェードアウト */
-
       timeline.to(
         pageWrapper,
         {
@@ -323,60 +467,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      ブラウザの戻る・進む操作への対応
-
-     bfcacheから復帰した際に
-     アニメーション途中の状態を解除
   ======================================== */
 
   window.addEventListener("pageshow", event => {
 
-    // bfcacheから復帰した場合
-    if (event.persisted) {
+    if (!event.persisted) {
+      return;
+    }
 
-      resetAnimation();
+    resetAnimation();
 
-      if (hasGSAP) {
+    if (hasGSAP) {
 
-        if (pageWrapper) {
-          gsap.killTweensOf(pageWrapper);
+      if (pageWrapper) {
+        gsap.killTweensOf(pageWrapper);
 
-          gsap.set(pageWrapper, {
-            clearProps: "opacity"
-          });
-        }
-
-        if (mainMap) {
-          gsap.killTweensOf(mainMap);
-
-          gsap.set(mainMap, {
-            clearProps: "transform,transformOrigin"
-          });
-        }
-
-        if (zoomRegionLinks.length > 0) {
-          gsap.killTweensOf(zoomRegionLinks);
-
-          gsap.set(zoomRegionLinks, {
-            clearProps: "opacity"
-          });
-        }
-
-      } else {
-
-        if (pageWrapper) {
-          pageWrapper.style.opacity = "";
-        }
-
-        if (mainMap) {
-          mainMap.style.transform = "";
-          mainMap.style.transformOrigin = "";
-        }
-
-        zoomRegionLinks.forEach(link => {
-          link.style.opacity = "";
+        gsap.set(pageWrapper, {
+          clearProps: "opacity"
         });
-
       }
+
+      if (mainMap) {
+        gsap.killTweensOf(mainMap);
+
+        gsap.set(mainMap, {
+          clearProps:
+            "transform,transformOrigin"
+        });
+      }
+
+      if (zoomRegionLinks.length > 0) {
+        gsap.killTweensOf(zoomRegionLinks);
+
+        gsap.set(zoomRegionLinks, {
+          clearProps: "opacity"
+        });
+      }
+
+    } else {
+
+      if (pageWrapper) {
+        pageWrapper.style.opacity = "";
+      }
+
+      if (mainMap) {
+        mainMap.style.transform = "";
+        mainMap.style.transformOrigin = "";
+      }
+
+      zoomRegionLinks.forEach(link => {
+        link.style.opacity = "";
+      });
 
     }
 
