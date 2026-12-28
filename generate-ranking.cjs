@@ -148,7 +148,7 @@ function findTagByClass(
   className
 ) {
   const regex = new RegExp(
-    "<" + tagName + "\\b[^>]*>",
+    "<" + tagName + "\\b(?:[^\"'>]|\"[^\"]*\"|'[^']*')*>",
     "gi"
   );
 
