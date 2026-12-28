@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -30,9 +31,66 @@
         ランキングを読み込み中...
       </p>
 
+      <!-- 観光タイプのフィルターバー -->
+      <nav
+        class="ranking-filter"
+        aria-label="観光タイプを選択"
+      >
+        <div
+          class="ranking-filter-track"
+          id="ranking-filter-track"
+        >
+          <!-- 選択中の背景が横にスライド -->
+          <span
+            class="ranking-filter-indicator"
+            id="ranking-filter-indicator"
+            aria-hidden="true"
+          ></span>
+
+          <button
+            type="button"
+            class="ranking-filter-btn is-active"
+            data-ranking-type="all"
+            aria-pressed="true"
+          >ALL</button>
+
+          <button
+            type="button"
+            class="ranking-filter-btn"
+            data-ranking-type="nature"
+            aria-pressed="false"
+          >自然</button>
+
+          <button
+            type="button"
+            class="ranking-filter-btn"
+            data-ranking-type="facility"
+            aria-pressed="false"
+          >施設</button>
+
+          <button
+            type="button"
+            class="ranking-filter-btn"
+            data-ranking-type="culture"
+            aria-pressed="false"
+          >歴史・文化</button>
+
+          <button
+            type="button"
+            class="ranking-filter-btn"
+            data-ranking-type="onsen"
+            aria-pressed="false"
+          >温泉</button>
+
+        </div>
+      </nav>
+
       <!-- 星評価別のランキング一覧 -->
-      <div id="ranking-groups" class="ranking-groups">
-      </div>
+      <div
+        id="ranking-groups"
+        class="ranking-groups"
+        aria-live="polite"
+      ></div>
 
       <!-- メインページに戻る -->
       <div class="page-back-area">
@@ -54,10 +112,10 @@
   <!-- 既存ページ遷移 -->
   <script src="./script.js"></script>
 
-  <!-- 47都道府県の評価・画像情報取得 -->
+  <!-- ランキングJSONの取得 -->
   <script src="./ratings.js"></script>
 
-  <!-- ランキング一覧の自動生成 -->
+  <!-- ランキング生成とフィルター制御 -->
   <script src="./ranking-page.js"></script>
 
 </body>
