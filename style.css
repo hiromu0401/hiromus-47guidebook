@@ -197,8 +197,8 @@ body {
 ======================================== */
 .home-introduction {
   width: 100%;
-  margin-top: 20px;
-  padding-bottom: 14px;
+  margin-top: 30px;
+  padding-bottom: 10px;
 }
 
 .home-intro-heading {
@@ -1511,7 +1511,7 @@ body {
 ======================================== */
 .home-next-section {
   width: 100%;
-  margin-top: 10px;
+  margin-top: 0;
   padding-bottom: 12px;
   overflow: hidden;
 }
@@ -1653,7 +1653,7 @@ body {
 .home-overlay-character {
   position: absolute;
   left: -3%;
-  bottom: -45px;
+  bottom: -65px;
   width: 25%;
   max-width: 160px;
   height: auto;
@@ -1693,7 +1693,7 @@ body {
 
   .home-overlay-character {
     left: -3%;
-    bottom: -45px;
+    bottom: -48px;
     width: 31%;
     max-width: none;
   }
@@ -1728,7 +1728,7 @@ body {
 
   .home-overlay-character {
     left: -3%;
-    bottom: -45px;
+    bottom: -48px;
     width: 30%;
   }
 
