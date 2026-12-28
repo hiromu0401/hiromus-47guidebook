@@ -10,7 +10,8 @@
    ・ドラッグ終了後に自動再開
    ・5つのページ表示ドット
    ・ドットからアイコン選択
-   ・中央のアイコンを強調
+   ・中央に近づくほど滑らかに拡大
+   ・中央に到達した瞬間に最大倍率
    ・各ランキングページへフェード遷移
 ======================================== */
 
@@ -91,33 +92,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const TOTAL = ITEMS.length;
 
   /*
-     自動スクロールの速度
+     自動スクロール速度
 
-     5アイコンが1周する秒数
-     数値を小さくすると速くなる
-
-     例：
-       15 → 速い
-       22 → 標準
-       30 → ゆっくり
+     5アイコンが一巡する秒数
+     小さいほど速くなる
   */
   const LOOP_SECONDS = 22;
 
   /*
-     ドットを押したときの
-     移動アニメーション時間
+     ドットを押した際の移動時間
+     単位：ミリ秒
   */
   const DOT_MOVE_DURATION = 420;
 
   /*
      指で動かしたと判定する距離
+     単位：px
   */
   const DRAG_THRESHOLD = 7;
 
   /*
      ページ遷移のフェード時間
+     単位：秒
   */
   const FADE_DURATION = 0.2;
+
+  /* ========================================
+     アイコン拡大設定
+
+     中央から離れた位置：0.88倍
+     中央に到達した位置：1.00倍
+
+     中央までの距離に応じて
+     連続的に変化させる
+  ======================================== */
+
+  const MIN_SCALE = 0.88;
+  const MAX_SCALE = 1.00;
+
+  const MIN_OPACITY = 0.72;
+  const MAX_OPACITY = 1.00;
 
   /* ========================================
      アニメーション対応状況
@@ -135,20 +149,20 @@ document.addEventListener("DOMContentLoaded", () => {
      状態管理
   ======================================== */
 
+  // カード幅
+  let cardWidth = 0;
+
   // カード幅＋間隔
   let step = 0;
 
-  // 5アイコンで1周する距離
+  // 5アイコンで一巡する距離
   let loopWidth = 0;
 
-  // 現在の横移動量
+  // 現在のスクロール位置
   let offset = 0;
 
-  // 最後のフレーム時刻
+  // 前回のフレーム時刻
   let lastFrameTime = null;
-
-  // requestAnimationFrame
-  let animationFrameId = null;
 
   // ドラッグ操作
   let isDragging = false;
@@ -163,42 +177,39 @@ document.addEventListener("DOMContentLoaded", () => {
   // ページ遷移中
   let isNavigating = false;
 
-  // 現在中央に近いアイコン
+  // 現在の中央アイコン
   let activeIndex = -1;
 
-  // ドット操作による移動アニメーション
+  // ドットによる移動アニメーション
   let dotAnimation = null;
+
+  // カード要素の一覧
+  let cards = [];
+
+  // ドット要素の一覧
+  let dots = [];
 
   /* ========================================
      インデックスを0～4に循環
   ======================================== */
 
   function wrapIndex(index) {
-    return (
-      (index % TOTAL) + TOTAL
-    ) % TOTAL;
+    return (index % TOTAL + TOTAL) % TOTAL;
   }
 
   /* ========================================
-     アイコンカードを作成
+     アイコンカード作成
   ======================================== */
 
-  function createCard(item, copyIndex) {
-    const link =
-      document.createElement("a");
+  function createCard(item, itemIndex, copyIndex) {
+    const link = document.createElement("a");
 
-    link.className =
-      "home-carousel-card";
-
+    link.className = "home-carousel-card";
     link.href = item.href;
 
     link.dataset.carouselId = item.id;
-
-    link.dataset.itemIndex =
-      String(ITEMS.indexOf(item));
-
-    link.dataset.copyIndex =
-      String(copyIndex);
+    link.dataset.itemIndex = String(itemIndex);
+    link.dataset.copyIndex = String(copyIndex);
 
     link.setAttribute(
       "aria-label",
@@ -207,19 +218,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     link.draggable = false;
 
-    /* ========================================
-       アイコン画像
-    ======================================== */
+    /* アイコン画像 */
 
-    const image =
-      document.createElement("img");
+    const image = document.createElement("img");
 
     image.src = item.image;
     image.alt = item.label;
-
-    image.className =
-      "home-carousel-icon";
-
+    image.className = "home-carousel-icon";
     image.draggable = false;
 
     link.appendChild(image);
@@ -232,31 +237,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
      5 × 3 = 15枚
 
-     同じ画像が繰り返されることで
-     スクロールが途切れなくなる
+     中央セットを表示することで
+     無限ループを実現
   ======================================== */
 
   function createCards() {
     const fragment =
       document.createDocumentFragment();
 
-    for (
-      let copyIndex = 0;
-      copyIndex < 3;
-      copyIndex++
-    ) {
-      ITEMS.forEach(item => {
+    for (let copyIndex = 0; copyIndex < 3; copyIndex++) {
+      ITEMS.forEach((item, itemIndex) => {
         fragment.appendChild(
-          createCard(item, copyIndex)
+          createCard(item, itemIndex, copyIndex)
         );
       });
     }
 
     track.replaceChildren(fragment);
+
+    cards = Array.from(
+      track.querySelectorAll(".home-carousel-card")
+    );
   }
 
   /* ========================================
-     ドットを5つ作成
+     5つのドットを作成
   ======================================== */
 
   function createDots() {
@@ -264,12 +269,10 @@ document.addEventListener("DOMContentLoaded", () => {
       document.createDocumentFragment();
 
     ITEMS.forEach((item, index) => {
-      const dot =
-        document.createElement("button");
+      const dot = document.createElement("button");
 
       dot.type = "button";
-      dot.className =
-        "home-carousel-dot";
+      dot.className = "home-carousel-dot";
 
       dot.dataset.index = String(index);
 
@@ -278,39 +281,38 @@ document.addEventListener("DOMContentLoaded", () => {
         `${item.label}を中央に表示`
       );
 
-      dot.addEventListener(
-        "click",
-        () => {
-          moveToItem(index);
-        }
-      );
+      dot.addEventListener("click", () => {
+        moveToItem(index);
+      });
 
       fragment.appendChild(dot);
     });
 
     dotsContainer.replaceChildren(fragment);
+
+    dots = Array.from(
+      dotsContainer.querySelectorAll(".home-carousel-dot")
+    );
   }
 
   /* ========================================
-     1枚分の横幅を取得
+     カード幅・間隔を取得
 
-     カードの幅とgapから計算
+     offsetWidthを使うことで
+     CSSのscaleによる拡大の影響を受けず
+     本来のカード幅を計測できる
   ======================================== */
 
   function measureStep() {
-    const card = track.querySelector(
-      ".home-carousel-card"
-    );
+    const firstCard = cards[0];
 
-    if (!card) {
+    if (!firstCard) {
       return;
     }
 
-    const cardWidth =
-      card.getBoundingClientRect().width;
+    cardWidth = firstCard.offsetWidth;
 
-    const styles =
-      window.getComputedStyle(track);
+    const styles = window.getComputedStyle(track);
 
     const gap =
       parseFloat(styles.columnGap) || 0;
@@ -323,10 +325,10 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========================================
      スクロール位置の正規化
 
-     中央セット付近の範囲に保つ
+     中央セット付近の位置に戻す
 
-     表示されるアイコンの並びは
-     座標を戻しても変わらない
+     アイコンの並びは同一なので
+     見た目は途切れない
   ======================================== */
 
   function normalizeOffset(value) {
@@ -349,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     トラックを表示位置に移動
+     トラック位置の更新
   ======================================== */
 
   function updateTrackPosition() {
@@ -358,33 +360,21 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     現在の中央アイコンを判定
+     中央カードとドットを更新
 
-     表示領域の中央に最も近い
-     カードを選択する
-  ======================================== */
+     ★今回の重要な修正★
 
-  function getCenterIndex() {
-    if (step <= 0) {
-      return 0;
-    }
+     以前：
+       最も近いカードに変わった時点で
+       突然大きくなる
 
-    /*
-       offset / step
-         → 左端のカード位置
+     今回：
+       各カードの中央と表示領域の中央の
+       距離を毎フレーム計算する
 
-       +1
-         → 3枚表示の中央カード
-    */
-
-    const centerPosition =
-      Math.round(offset / step + 1);
-
-    return wrapIndex(centerPosition);
-  }
-
-  /* ========================================
-     中央カードとドットの表示を更新
+       中央に近づくほど拡大
+       中央に到達した瞬間に最大
+       通過すると徐々に縮小
   ======================================== */
 
   function updateActiveItem() {
@@ -392,59 +382,125 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const centerIndex =
-      getCenterIndex();
-
-    /*
-       選択中のアイコンが変わらなければ
-       DOMの更新は行わない
-    */
-    if (activeIndex === centerIndex) {
-      return;
-    }
-
-    activeIndex = centerIndex;
-
     /* ========================================
-       中央カードを強調
-
-       中央に最も近い1枚だけを
-       is-centerにする
+       表示領域の中央位置
     ======================================== */
 
-    const cards = Array.from(
-      track.querySelectorAll(
-        ".home-carousel-card"
-      )
-    );
+    const viewportCenter =
+      viewport.clientWidth / 2;
 
-    const centerPosition =
-      Math.round(offset / step + 1);
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    /* ========================================
+       すべてのカードの距離を計算
+    ======================================== */
 
     cards.forEach((card, index) => {
-      const isCenter =
-        index === centerPosition;
+      /*
+         カードの中央位置
 
-      card.classList.toggle(
-        "is-center",
-        isCenter
+         index * step
+           → カードの元の横位置
+
+         - offset
+           → スクロール分を補正
+
+         + cardWidth / 2
+           → カードの中央に変換
+      */
+
+      const cardCenter =
+        index * step -
+        offset +
+        cardWidth / 2;
+
+      /*
+         表示領域の中央との距離
+      */
+
+      const distance = Math.abs(
+        cardCenter - viewportCenter
       );
 
       /*
-         見えていないカードは
-         キーボード操作対象から外す
+         中央への近さ
+
+         中央にいる：1
+         1カード分離れている：0
+
+         0～1の範囲に制限
       */
-      const isVisible =
-        index >= centerPosition - 1 &&
-        index <= centerPosition + 1;
 
-      card.tabIndex =
-        isVisible ? 0 : -1;
+      const proximity = Math.max(
+        0,
+        1 - distance / step
+      );
 
-      if (isVisible) {
-        card.removeAttribute(
-          "aria-hidden"
-        );
+      /* ========================================
+         拡大率を距離から計算
+
+         中央から遠い：0.88
+         中央：1.00
+
+         この計算を毎フレーム行う
+      ======================================== */
+
+      const scale =
+        MIN_SCALE +
+        (MAX_SCALE - MIN_SCALE) * proximity;
+
+      /* ========================================
+         透明度も連動
+
+         中央から遠い：0.72
+         中央：1.00
+      ======================================== */
+
+      const opacity =
+        MIN_OPACITY +
+        (MAX_OPACITY - MIN_OPACITY) * proximity;
+
+      /* ========================================
+         CSS変数を更新
+
+         CSS側のtransformとopacityに反映
+      ======================================== */
+
+      card.style.setProperty(
+        "--card-scale",
+        scale.toFixed(4)
+      );
+
+      card.style.setProperty(
+        "--card-opacity",
+        opacity.toFixed(4)
+      );
+
+      /* ========================================
+         最も中央に近いカードを記録
+      ======================================== */
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+
+      /* ========================================
+         画面外のカードを
+         Tabキー操作対象から除外
+      ======================================== */
+
+      const visible = (
+        cardCenter > -cardWidth / 2 &&
+        cardCenter <
+          viewport.clientWidth + cardWidth / 2
+      );
+
+      card.tabIndex = visible ? 0 : -1;
+
+      if (visible) {
+        card.removeAttribute("aria-hidden");
       } else {
         card.setAttribute(
           "aria-hidden",
@@ -454,32 +510,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* ========================================
-       ドットの更新
+       中央に最も近いカードの枠線を強調
+
+       拡大率の計算とは独立しているため
+       枠線が切り替わっても
+       サイズは急に変わらない
     ======================================== */
 
-    const dots =
-      dotsContainer.querySelectorAll(
-        ".home-carousel-dot"
-      );
-
-    dots.forEach((dot, index) => {
-      const selected =
-        index === centerIndex;
-
-      dot.classList.toggle(
-        "is-active",
-        selected
-      );
-
-      dot.setAttribute(
-        "aria-current",
-        selected ? "true" : "false"
+    cards.forEach((card, index) => {
+      card.classList.toggle(
+        "is-center",
+        index === closestIndex
       );
     });
+
+    /* ========================================
+       中央カードに対応するドット
+    ======================================== */
+
+    const centerIndex = wrapIndex(closestIndex);
+
+    if (activeIndex !== centerIndex) {
+      activeIndex = centerIndex;
+
+      dots.forEach((dot, index) => {
+        const selected =
+          index === centerIndex;
+
+        dot.classList.toggle(
+          "is-active",
+          selected
+        );
+
+        dot.setAttribute(
+          "aria-current",
+          selected ? "true" : "false"
+        );
+      });
+    }
   }
 
   /* ========================================
-     スクロール位置の描画
+     描画処理
   ======================================== */
 
   function render() {
@@ -488,13 +560,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     ドットを押した場合の移動
+     ドットを押した際の移動
 
-     指定されたアイコンが
-     中央に来る位置へ移動する
-
-     無限ループのため
-     近い方向へ移動する
+     指定したアイコンを中央に表示する
+     最短距離で移動
   ======================================== */
 
   function moveToItem(index) {
@@ -506,25 +575,28 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const targetIndex =
-      wrapIndex(index);
+    const targetIndex = wrapIndex(index);
 
     const now = performance.now();
 
-    /*
-       中央に表示したいアイコンの
-       基準位置を計算する
-    */
+    /* ========================================
+       中央表示に必要な位置を計算
+
+       中央カードの位置は
+       左端から1枚分進んだ位置
+    ======================================== */
+
     let targetOffset =
       (TOTAL + targetIndex - 1) * step;
 
-    targetOffset =
-      normalizeOffset(targetOffset);
+    targetOffset = normalizeOffset(
+      targetOffset
+    );
 
-    /*
-       5アイコンの円環上で
-       最短の移動距離を計算
-    */
+    /* ========================================
+       円環上で最短移動距離を計算
+    ======================================== */
+
     let difference =
       targetOffset - offset;
 
@@ -537,7 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ========================================
-       動きを減らす設定なら即座に移動
+       動きを減らす設定の場合
     ======================================== */
 
     if (reduceMotion) {
@@ -546,6 +618,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       dotAnimation = null;
+
       render();
       return;
     }
@@ -563,12 +636,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     イージング
+     ドット操作用のイージング
 
-     ドット操作時だけ使用
-
-     自動スクロールは
-     常に一定速度
+     自動スクロールには使用しない
   ======================================== */
 
   function easeInOut(progress) {
@@ -577,10 +647,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     自動スクロール処理
+     自動スクロール
 
-     requestAnimationFrameで
-     毎フレーム位置を更新する
+     一定速度で左方向に移動
   ======================================== */
 
   function animate(timestamp) {
@@ -588,12 +657,6 @@ document.addEventListener("DOMContentLoaded", () => {
       lastFrameTime = timestamp;
     }
 
-    /*
-       前フレームからの経過時間
-
-       タブ復帰時などに
-       大きく飛ばないよう制限
-    */
     const deltaSeconds = Math.min(
       (timestamp - lastFrameTime) / 1000,
       0.05
@@ -614,8 +677,7 @@ document.addEventListener("DOMContentLoaded", () => {
         1
       );
 
-      const eased =
-        easeInOut(progress);
+      const eased = easeInOut(progress);
 
       offset = normalizeOffset(
         dotAnimation.startOffset +
@@ -628,8 +690,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ========================================
        通常の自動スクロール
-
-       左方向へ一定速度で移動
     ======================================== */
 
     } else if (
@@ -638,19 +698,9 @@ document.addEventListener("DOMContentLoaded", () => {
       !reduceMotion &&
       !document.hidden
     ) {
-      /*
-         5アイコンがLOOP_SECONDS秒で
-         1周する速度
-
-         px / 秒
-      */
       const speed =
         loopWidth / LOOP_SECONDS;
 
-      /*
-         左方向へ進むため
-         offsetを増加させる
-      */
       offset += speed * deltaSeconds;
 
       offset = normalizeOffset(offset);
@@ -658,18 +708,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     render();
 
-    animationFrameId =
-      requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
   }
 
   /* ========================================
-     指でのドラッグ開始
+     ドラッグ開始
   ======================================== */
 
   viewport.addEventListener(
     "pointerdown",
     event => {
-
       if (isNavigating) {
         return;
       }
@@ -681,9 +729,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      /*
-         ドット操作による移動があれば中断
-      */
       dotAnimation = null;
 
       isDragging = true;
@@ -701,12 +746,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      ドラッグ中の位置更新
-
-     指を右に動かす
-       → アイコンも右へ
-
-     指を左に動かす
-       → アイコンも左へ
   ======================================== */
 
   function handlePointerMove(event) {
@@ -741,6 +780,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      ドラッグ終了
+
+     指を離した位置から
+     自動スクロールを再開
   ======================================== */
 
   function finishDragging(event) {
@@ -751,9 +793,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    /*
-       ドラッグ後のクリック誤判定を防ぐ
-    */
     if (hasDragged) {
       suppressClickUntil =
         performance.now() + 350;
@@ -766,13 +805,6 @@ document.addEventListener("DOMContentLoaded", () => {
     viewport.classList.remove(
       "is-dragging"
     );
-
-    /*
-       offsetは現在位置のまま維持
-
-       次のアニメーションフレームから
-       自動スクロールを再開する
-    */
   }
 
   window.addEventListener(
@@ -786,7 +818,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   /* ========================================
-     ブラウザ標準の画像ドラッグを防止
+     画像の標準ドラッグを防止
   ======================================== */
 
   track.addEventListener(
@@ -797,22 +829,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   /* ========================================
-     アイコンをタップしたときの遷移
-
-     ランキング
-       → ranking.html
-
-     自然
-       → ranking.html?type=nature
-
-     施設
-       → ranking.html?type=facility
-
-     歴史・文化
-       → ranking.html?type=culture
-
-     温泉
-       → ranking.html?type=onsen
+     アイコンをタップした際の遷移
   ======================================== */
 
   track.addEventListener(
@@ -826,9 +843,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      /* ========================================
-         スワイプ直後の誤タップ防止
-      ======================================== */
+      /* スワイプ直後は遷移しない */
 
       if (
         performance.now() <
@@ -837,6 +852,8 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         return;
       }
+
+      /* 修飾キー操作は通常動作 */
 
       if (
         event.ctrlKey ||
@@ -859,9 +876,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const destination = card.href;
 
-      /* ========================================
-         アニメーションなしの遷移
-      ======================================== */
+      /* GSAPがなければ通常遷移 */
 
       if (
         !hasGSAP ||
@@ -872,9 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      /* ========================================
-         ページ全体をフェードアウト
-      ======================================== */
+      /* フェードアウトして遷移 */
 
       gsap.to(pageWrapper, {
         opacity: 0,
@@ -891,8 +904,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========================================
      画面幅変更時の対応
 
-     横幅が変わっても
-     中央のアイコンを維持する
+     現在のカード位置の割合を維持
   ======================================== */
 
   function handleResize() {
@@ -901,12 +913,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    /*
-       現在の位置を
-       カード単位の割合で保存
-    */
-    const cardPosition =
-      offset / step;
+    const cardPosition = offset / step;
 
     measureStep();
 
@@ -926,7 +933,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   /* ========================================
-     bfcache復帰への対応
+     ブラウザの戻る操作への対応
   ======================================== */
 
   window.addEventListener(
@@ -970,10 +977,8 @@ document.addEventListener("DOMContentLoaded", () => {
   /*
      初期状態
 
-     ランキングが中央に来るよう設定
-
      左：温泉
-     中：ランキング
+     中央：ランキング
      右：自然
   */
 
@@ -984,13 +989,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   activeIndex = -1;
+
   render();
 
   /* ========================================
      アニメーション開始
   ======================================== */
 
-  animationFrameId =
-    requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 
 });
