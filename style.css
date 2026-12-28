@@ -1653,9 +1653,9 @@ body {
 .home-overlay-character {
   position: absolute;
   left: -3%;
-  bottom: -65px;
-  width: 30%;
-  max-width: 180px;
+  bottom: -30%;
+  width: 25%;
+  max-width: 160px;
   height: auto;
   z-index: 10;
   pointer-events: none;
