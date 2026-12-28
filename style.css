@@ -1,3 +1,4 @@
+
 /* ========================================
    Google Fonts
 ======================================== */
@@ -668,6 +669,8 @@ body {
 
 /* ========================================
    観光タイプアイコン
+
+   通常は画像として表示
 ======================================== */
 .spot-type-icon {
   position: absolute;
@@ -677,6 +680,46 @@ body {
   height: auto;
   z-index: 3;
   pointer-events: none;
+}
+
+/* ========================================
+   観光タイプアイコンのリンク化
+
+   script.jsで画像をaタグで囲んだ場合、
+   aタグ自体を絶対配置する
+
+   位置・サイズは元のアイコンと同じ
+======================================== */
+.page-kenmei .spot-type-link {
+  position: absolute;
+  top: -70px;
+  right: 0;
+  display: block;
+  width: 55px;
+  height: auto;
+  z-index: 4;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+/* リンク内の画像は通常配置に変更 */
+.page-kenmei .spot-type-link .spot-type-icon {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: auto;
+}
+
+/* タップ・キーボード操作時 */
+.page-kenmei .spot-type-link:hover {
+  opacity: 0.8;
+}
+
+.page-kenmei .spot-type-link:focus-visible {
+  outline: 2px solid #A52035;
+  outline-offset: 3px;
 }
 
 /* ========================================
@@ -927,7 +970,106 @@ body {
   font-size: 12px;
   color: #777777;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
+}
+
+/* ========================================
+   観光タイプのフィルターバー
+
+   1案目：
+   白い横長バー＋臙脂色のスライド選択領域
+======================================== */
+.ranking-filter {
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.ranking-filter-track {
+  position: relative;
+  display: grid;
+
+  /* 歴史・文化は文字数が多いため広め */
+  grid-template-columns:
+    0.9fr 1fr 1fr 1.5fr 1fr;
+
+  width: 100%;
+  min-height: 46px;
+  padding: 4px;
+
+  background-color: #FFFFFF;
+  border: 1px solid #E8D8DB;
+  border-radius: 100px;
+
+  box-shadow:
+    0 3px 12px rgba(70, 20, 30, 0.12);
+
+  overflow: hidden;
+}
+
+/* ========================================
+   スライドする選択背景
+======================================== */
+.ranking-filter-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 0;
+
+  background-color: #A52035;
+  border-radius: 100px;
+
+  z-index: 1;
+
+  transition:
+    left 0.28s ease,
+    width 0.28s ease;
+}
+
+/* ========================================
+   フィルターボタン
+======================================== */
+.ranking-filter-btn {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+
+  padding: 5px 1px;
+
+  border: none;
+  border-radius: 100px;
+
+  background: transparent;
+  color: #A52035;
+
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: clamp(10px, 2.75vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition: color 0.2s ease;
+}
+
+.ranking-filter-btn.is-active {
+  color: #FFFFFF;
+}
+
+.ranking-filter-btn:focus-visible {
+  outline: 2px solid #A52035;
+  outline-offset: -2px;
 }
 
 /* ========================================
@@ -938,6 +1080,7 @@ body {
   flex-direction: column;
   gap: 26px;
   width: 100%;
+  opacity: 1;
 }
 
 .ranking-group {
@@ -946,18 +1089,37 @@ body {
 
 /* ========================================
    セクション見出し
+
+   固定高さを基準にして
+   星画像・数字の位置を管理する
 ======================================== */
 .ranking-group-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  position: relative;
+  display: block;
+
   width: 100%;
-  padding: 0 3px 8px;
+
+  /* すべての星評価で共通の高さ */
+  height: clamp(60px, 14vw, 90px);
+
+  padding: 0;
+  margin: 0;
 }
 
+/* ========================================
+   星画像
+
+   下端を基準に配置
+======================================== */
 .ranking-stars {
+  position: absolute;
+
+  left: 3px;
+  bottom: 8px;
+
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+
   width: 44%;
   min-width: 0;
 }
@@ -965,8 +1127,12 @@ body {
 .ranking-stars-image {
   display: block;
   width: 100%;
+
+  max-height: clamp(44px, 12vw, 78px);
+
   height: auto;
   object-fit: contain;
+  object-position: left bottom;
 }
 
 .ranking-stars-image[hidden] {
@@ -984,19 +1150,49 @@ body {
   display: none;
 }
 
+/* ========================================
+   星評価の数値
+
+   ★画像の高さは参照しない
+
+   下の臙脂線の上端から
+   10px上の位置に数字の下端を固定
+======================================== */
 .ranking-group-score {
+  position: absolute;
+
+  left: calc(44% + 10px);
+  bottom: 10px;
+
   color: #A52035;
   font-size: clamp(13px, 3.6vw, 19px);
   font-weight: 700;
+  line-height: 1;
+
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
+/* ========================================
+   全国順位
+
+   評価点と同じbottom値にする
+
+   ALLのときだけJSで生成
+======================================== */
 .ranking-group-rank {
-  margin-left: auto;
+  position: absolute;
+
+  right: 3px;
+  bottom: 10px;
+
   color: #A52035;
   font-size: clamp(11px, 3vw, 15px);
   font-weight: 700;
+  line-height: 1;
+
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ========================================
@@ -1010,13 +1206,16 @@ body {
 }
 
 /* ========================================
-   都道府県カード：3列
+   都道府県カード：3列固定
 ======================================== */
 .ranking-card-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
   column-gap: 8px;
   row-gap: 16px;
+
   width: 100%;
 }
 
@@ -1027,11 +1226,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+
   min-width: 0;
+
   text-decoration: none;
   color: inherit;
   cursor: pointer;
   border-radius: 6px;
+
   transition: opacity 0.15s;
 }
 
@@ -1046,8 +1248,10 @@ body {
 .ranking-card-image {
   position: relative;
   display: block;
+
   width: 100%;
   aspect-ratio: 4 / 3;
+
   overflow: hidden;
   background-color: #F2F2F2;
   border-radius: 3px;
@@ -1064,7 +1268,6 @@ body {
   display: none;
 }
 
-/* 写真が取得できない場合 */
 .ranking-card-image.image-unavailable {
   background-color: #F3E9EB;
 }
@@ -1076,11 +1279,17 @@ body {
   position: absolute;
   right: 2px;
   bottom: 2px;
+
   width: 26%;
   max-width: 42px;
   height: auto;
+
   z-index: 2;
   pointer-events: none;
+}
+
+.ranking-card-type[hidden] {
+  display: none;
 }
 
 /* ========================================
@@ -1112,7 +1321,7 @@ body {
 }
 
 /* ========================================
-   評価グループに該当県がない場合
+   ALLの空星評価
 ======================================== */
 .ranking-group-empty {
   grid-column: 1 / -1;
@@ -1120,6 +1329,18 @@ body {
   color: #888888;
   text-align: center;
   padding: 16px 0;
+}
+
+/* ========================================
+   タイプ別表示で対象が0件の場合
+======================================== */
+.ranking-no-results {
+  width: 100%;
+  padding: 28px 12px;
+  text-align: center;
+  color: #777777;
+  font-size: clamp(12px, 3.2vw, 16px);
+  line-height: 1.5;
 }
 
 /* ========================================
@@ -1161,7 +1382,8 @@ body {
    アニメーション中の操作制御
 ======================================== */
 .is-animating .region-btn,
-.is-animating .back-btn {
+.is-animating .back-btn,
+.is-animating .spot-type-link {
   pointer-events: none;
 }
 
@@ -1186,6 +1408,24 @@ body {
 
   .ranking-card-type {
     width: 28%;
+  }
+
+  .ranking-filter {
+    margin-bottom: 16px;
+  }
+
+  .ranking-filter-track {
+    min-height: 42px;
+    padding: 3px;
+  }
+
+  .ranking-filter-indicator {
+    top: 3px;
+    bottom: 3px;
+  }
+
+  .ranking-filter-btn {
+    min-height: 36px;
   }
 }
 
@@ -1222,8 +1462,12 @@ body {
     font-size: 9px;
   }
 
-  .ranking-group-heading {
-    gap: 5px;
+  .ranking-filter-btn {
+    font-size: 10px;
+  }
+
+  .ranking-group-score {
+    left: calc(44% + 7px);
   }
 }
 
@@ -1254,7 +1498,9 @@ body {
   .region-btn,
   .back-btn,
   .ranking-prefecture-card,
-  .home-ranking-link {
+  .home-ranking-link,
+  .ranking-filter-indicator,
+  .ranking-filter-btn {
     transition: none;
   }
 }
