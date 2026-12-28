@@ -1,0 +1,445 @@
+/* ========================================
+   むうタビ！
+   トップページ専用カルーセル
+
+   ・スマホ向け
+   ・3アイコン同時表示
+   ・中央アイコンを強調
+   ・左右スワイプ対応
+   ・5アイコン無限ループ
+======================================== */
+
+/* ========================================
+   次どこ行こう？ セクション
+======================================== */
+
+.home-next-section {
+  width: 100%;
+  margin-top: 24px;
+  padding-bottom: 12px;
+  overflow: hidden;
+}
+
+/* ========================================
+   見出し
+======================================== */
+
+.home-next-heading {
+  margin-bottom: 18px;
+}
+
+.home-next-title {
+  width: 52%;
+}
+
+/* ========================================
+   カルーセル全体
+
+   左：キャラクター
+   右：カルーセル
+======================================== */
+
+.home-carousel {
+  display: grid;
+  grid-template-columns: 27% minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+}
+
+/* ========================================
+   左側キャラクター
+======================================== */
+
+.home-carousel-character-area {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.home-carousel-character {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.home-carousel-character[hidden] {
+  display: none;
+}
+
+/* ========================================
+   カルーセル右側
+======================================== */
+
+.home-carousel-main {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   カルーセルと左右矢印
+======================================== */
+
+.home-carousel-slider {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  /* 矢印とカードが重なりすぎないように */
+  padding: 0 17px;
+}
+
+/* ========================================
+   カルーセルの表示領域
+======================================== */
+
+.home-carousel-viewport {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+
+  cursor: grab;
+}
+
+.home-carousel-viewport:active {
+  cursor: grabbing;
+}
+
+/* ========================================
+   カードを横一列に配置
+
+   JSで位置を変更する
+======================================== */
+
+.home-carousel-track {
+  --carousel-gap: 5px;
+
+  display: flex;
+  align-items: center;
+
+  gap: var(--carousel-gap);
+
+  width: 100%;
+
+  will-change: transform;
+
+  transition:
+    transform 0.3s ease;
+}
+
+/* ========================================
+   カード共通
+
+   3枚が横並びになるサイズ
+======================================== */
+
+.home-carousel-card {
+  position: relative;
+
+  flex: 0 0 calc(
+    (100% - var(--carousel-gap) * 2) / 3
+  );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  aspect-ratio: 0.77;
+
+  padding: 4px;
+
+  background-color: #FFFFFF;
+
+  border: 1.5px solid #D8A1AB;
+  border-radius: 12px;
+
+  box-shadow:
+    0 2px 4px rgba(70, 20, 30, 0.06);
+
+  text-decoration: none;
+
+  opacity: 0.78;
+
+  transform: scale(0.88);
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   中央カードを強調
+======================================== */
+
+.home-carousel-card.is-center {
+  opacity: 1;
+
+  transform: scale(1);
+
+  border: 2px solid #A52035;
+
+  box-shadow:
+    0 3px 8px rgba(165, 32, 53, 0.14);
+
+  z-index: 2;
+}
+
+/* ========================================
+   アイコン画像
+======================================== */
+
+.home-carousel-icon {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  -webkit-user-drag: none;
+}
+
+/* ========================================
+   カードの選択・フォーカス
+======================================== */
+
+.home-carousel-card:hover {
+  opacity: 1;
+}
+
+.home-carousel-card:focus-visible {
+  outline: 3px solid #A52035;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   左右の矢印
+======================================== */
+
+.home-carousel-arrow {
+  position: absolute;
+
+  top: 50%;
+
+  width: 27px;
+  height: 27px;
+
+  border: 0;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateY(-50%);
+
+  background-color: #A52035;
+  color: #FFFFFF;
+
+  font-family: sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+
+  z-index: 5;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 左矢印 */
+.home-carousel-prev {
+  left: 0;
+}
+
+/* 右矢印 */
+.home-carousel-next {
+  right: 0;
+}
+
+.home-carousel-arrow:hover {
+  opacity: 0.8;
+}
+
+.home-carousel-arrow:active {
+  transform:
+    translateY(-50%) scale(0.92);
+}
+
+.home-carousel-arrow:focus-visible {
+  outline: 2px solid #A52035;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   ページ表示ドット
+======================================== */
+
+.home-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+
+  margin-top: 13px;
+}
+
+/* ========================================
+   ドット共通
+======================================== */
+
+.home-carousel-dot {
+  display: block;
+
+  width: 9px;
+  height: 9px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: #E6B5BD;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   選択中ドット
+======================================== */
+
+.home-carousel-dot.is-active {
+  background-color: #A52035;
+  transform: scale(1.25);
+}
+
+.home-carousel-dot:focus-visible {
+  outline: 2px solid #A52035;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media (max-width: 480px) {
+
+  .home-next-section {
+    margin-top: 20px;
+    padding-bottom: 8px;
+  }
+
+  .home-next-heading {
+    margin-bottom: 16px;
+  }
+
+  .home-carousel {
+    grid-template-columns: 25% minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .home-carousel-slider {
+    padding: 0 13px;
+  }
+
+  .home-carousel-track {
+    --carousel-gap: 4px;
+  }
+
+  .home-carousel-card {
+    padding: 2px;
+    border-radius: 9px;
+  }
+
+  .home-carousel-arrow {
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+
+  .home-carousel-dots {
+    margin-top: 10px;
+    gap: 7px;
+  }
+
+  .home-carousel-dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* ========================================
+   小さいスマートフォン対応
+======================================== */
+
+@media (max-width: 360px) {
+
+  .home-carousel {
+    grid-template-columns: 22% minmax(0, 1fr);
+  }
+
+  .home-carousel-slider {
+    padding: 0 11px;
+  }
+
+  .home-carousel-track {
+    --carousel-gap: 3px;
+  }
+
+  .home-carousel-card {
+    border-radius: 7px;
+    padding: 1px;
+  }
+
+  .home-carousel-arrow {
+    width: 21px;
+    height: 21px;
+    font-size: 13px;
+  }
+
+  .home-carousel-dots {
+    gap: 6px;
+  }
+}
+
+/* ========================================
+   動きを減らす設定
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-carousel-track,
+  .home-carousel-card,
+  .home-carousel-dot {
+    transition: none;
+  }
+}
