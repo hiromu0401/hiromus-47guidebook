@@ -151,13 +151,10 @@
   text-decoration: none;
   cursor: pointer;
 
-  opacity: 0.72;
-
-  transform: scale(0.88);
+  opacity: var(--card-opacity, 0.72);
+　transform: scale(var(--card-scale, 0.88));
 
   transition:
-    transform 0.25s ease,
-    opacity 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 
@@ -169,9 +166,6 @@
 ======================================== */
 
 .home-carousel-card.is-center {
-  opacity: 1;
-
-  transform: scale(1);
 
   border: 2px solid #A52035;
 
