@@ -120,15 +120,15 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========================================
      アイコン拡大設定
 
-     中央から離れた位置：0.88倍
-     中央に到達した位置：1.00倍
+     中央から離れた位置：0.82倍
+     中央に到達した位置：1.12倍
 
      中央までの距離に応じて
      連続的に変化させる
   ======================================== */
 
-  const MIN_SCALE = 0.88;
-  const MAX_SCALE = 1.00;
+  const MIN_SCALE = 0.82;
+  const MAX_SCALE = 1.12;
 
   const MIN_OPACITY = 0.72;
   const MAX_OPACITY = 1.00;
