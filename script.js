@@ -8,6 +8,8 @@
    ・観光タイプアイコンからランキングへ遷移
    ・おすすめ度からランキングへ遷移
    ・全国ランキング表示からランキングへ遷移
+   ・都道府県ページの戻るボタンを履歴対応
+   ・サイト外・直接アクセス時は地方ページへ
    ・ブラウザ戻る操作への対応
 ======================================== */
 
@@ -72,8 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========================================
      共通フェード遷移
 
-     動的にリンク化した要素にも使用
-
      ・画面を0.2秒でフェードアウト
      ・アニメーション終了後に遷移
      ・二重操作を防止
@@ -100,6 +100,197 @@ document.addEventListener("DOMContentLoaded", () => {
         navigateTo(destination);
       }
     });
+  }
+
+  /* ========================================
+     サイト内遷移の記録
+
+     他のJSが生成したリンクも含め、
+     サイト内のリンク操作を記録する。
+
+     ranking-page.js や
+     home-carousel.js のリンクも対象。
+
+     sessionStorageは同一タブ内で使用。
+  ======================================== */
+
+  const NAVIGATION_KEY =
+    "muTabiInternalNavigation";
+
+  function recordInternalNavigation(destination) {
+    try {
+      const targetURL = new URL(
+        destination,
+        window.location.href
+      );
+
+      // サイト外への遷移は記録しない
+      if (
+        targetURL.origin !==
+        window.location.origin
+      ) {
+        return;
+      }
+
+      // 同じURLへの遷移は記録しない
+      if (
+        targetURL.href ===
+        window.location.href
+      ) {
+        return;
+      }
+
+      const record = {
+        from: window.location.href,
+        to: targetURL.href,
+        timestamp: Date.now()
+      };
+
+      sessionStorage.setItem(
+        NAVIGATION_KEY,
+        JSON.stringify(record)
+      );
+
+    } catch (error) {
+      // 記録できない場合でも
+      // 通常のページ遷移は妨げない
+    }
+  }
+
+  /* ========================================
+     リンク操作を共通監視
+
+     キャプチャ段階で記録することで、
+     他のJSがclickイベントを処理しても
+     遷移元を記録できる。
+  ======================================== */
+
+  document.addEventListener(
+    "click",
+    event => {
+
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+      ) {
+        return;
+      }
+
+      const target = event.target;
+
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      const link = target.closest("a[href]");
+
+      if (!link) {
+        return;
+      }
+
+      // 新しいタブへのリンクは記録しない
+      if (
+        link.target &&
+        link.target !== "_self"
+      ) {
+        return;
+      }
+
+      recordInternalNavigation(link.href);
+    },
+    true
+  );
+
+  /* ========================================
+     サイト内の遷移元を確認
+
+     ① document.referrer
+     ② sessionStorageの遷移記録
+
+     サイト外や直接アクセスの場合は
+     nullを返す。
+  ======================================== */
+
+  function getInternalReferrer() {
+    try {
+      const referrer = document.referrer;
+
+      if (referrer) {
+        const referrerURL = new URL(referrer);
+
+        if (
+          referrerURL.origin ===
+          window.location.origin &&
+          referrerURL.href !==
+          window.location.href
+        ) {
+          return referrerURL.href;
+        }
+
+        // 明確にサイト外からのアクセスなら
+        // 内部遷移として扱わない
+        if (
+          referrerURL.origin !==
+          window.location.origin
+        ) {
+          return null;
+        }
+      }
+
+    } catch (error) {
+      // referrerを解析できない場合は
+      // 記録情報を確認する
+    }
+
+    /* ========================================
+       記録から遷移元を復元
+
+       30秒以内の遷移だけを有効にする
+    ======================================== */
+
+    try {
+      const saved = sessionStorage.getItem(
+        NAVIGATION_KEY
+      );
+
+      if (!saved) {
+        return null;
+      }
+
+      const record = JSON.parse(saved);
+
+      const isRecent =
+        Date.now() - record.timestamp <
+        30000;
+
+      const isSameDestination =
+        record.to === window.location.href;
+
+      if (
+        !isRecent ||
+        !isSameDestination
+      ) {
+        return null;
+      }
+
+      const sourceURL = new URL(record.from);
+
+      if (
+        sourceURL.origin !==
+        window.location.origin
+      ) {
+        return null;
+      }
+
+      return sourceURL.href;
+
+    } catch (error) {
+      return null;
+    }
   }
 
   /* ========================================
@@ -220,8 +411,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     ★今回追加する機能★
-
      おすすめ度と全国ランキングを
      ランキングページへのリンクに変換
 
@@ -229,9 +418,9 @@ document.addEventListener("DOMContentLoaded", () => {
        .rating-left
        .rating-right
 
-     両方とも領域全体をタップ可能にする
+     両方とも領域全体をタップ可能にする。
 
-     47県のHTMLは変更不要
+     47県のHTMLは変更不要。
   ======================================== */
 
   function setupRatingLinks() {
@@ -256,25 +445,24 @@ document.addEventListener("DOMContentLoaded", () => {
     ratingAreas.forEach(area => {
 
       /* ========================================
-         既に設定済みなら二重登録しない
+         二重登録防止
       ======================================== */
 
-      if (area.dataset.rankingLinkReady === "true") {
+      if (
+        area.dataset.rankingLinkReady ===
+        "true"
+      ) {
         return;
       }
 
       area.dataset.rankingLinkReady = "true";
 
       /* ========================================
-         タップできることが分かる表示
+         タップ可能な表示
       ======================================== */
 
       area.style.cursor = "pointer";
 
-      /*
-         スマートフォンでタップした際の
-         ハイライトを抑える
-      */
       area.style.webkitTapHighlightColor =
         "transparent";
 
@@ -310,7 +498,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       area.addEventListener("click", event => {
 
-        // Ctrl / Cmdなどの修飾キー付きは対象外
         if (
           event.ctrlKey ||
           event.metaKey ||
@@ -321,16 +508,18 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-        // 内部に別のリンクがある場合は干渉しない
+        // 内部の別リンクには干渉しない
         if (event.target.closest("a")) {
           return;
         }
+
+        recordInternalNavigation(destination);
 
         fadeNavigateTo(destination);
       });
 
       /* ========================================
-         Enterキー / Spaceキーで遷移
+         Enter / Spaceキーで遷移
       ======================================== */
 
       area.addEventListener("keydown", event => {
@@ -342,8 +531,9 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-        // ページのスクロールを防ぐ
         event.preventDefault();
+
+        recordInternalNavigation(destination);
 
         fadeNavigateTo(destination);
       });
@@ -352,19 +542,168 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
+     今回追加：都道府県ページの
+     「前のページに戻る」ボタン
+
+     通常：
+       直前のサイト内ページへ戻る
+
+     直接アクセス・サイト外：
+       HTMLに設定された地方ページへ戻る
+
+     HTML側の変更は不要
+  ======================================== */
+
+  function setupPreviousPageButton() {
+
+    // 都道府県ページだけに適用
+    if (
+      !document.body.classList.contains(
+        "page-kenmei"
+      )
+    ) {
+      return;
+    }
+
+    // 下部にある既存の戻るボタン
+    const backButton =
+      document.querySelector(
+        ".page-back-area .back-btn"
+      );
+
+    if (!backButton) {
+      return;
+    }
+
+    /* ========================================
+       元のhrefを保存
+
+       例：
+       ./hokkaido_tohoku.html
+
+       直接アクセス時の遷移先として使用
+    ======================================== */
+
+    const fallbackURL = backButton.href;
+
+    /* ========================================
+       ボタンの文言を自動変更
+
+       47県のHTML編集は不要
+    ======================================== */
+
+    backButton.textContent =
+      "前のページに戻る";
+
+    /* ========================================
+       通常のフェードリンク処理との
+       二重実行を防止
+
+       この戻るボタンだけ
+       専用のイベント処理を使用
+    ======================================== */
+
+    backButton.removeAttribute(
+      "data-fade-link"
+    );
+
+    /* ========================================
+       クリック時の処理
+    ======================================== */
+
+    backButton.addEventListener(
+      "click",
+      event => {
+
+        // 修飾キー付き操作は通常動作
+        if (
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+
+        if (isAnimating) {
+          return;
+        }
+
+        /* ========================================
+           サイト内の遷移元を確認
+        ======================================== */
+
+        const previousURL =
+          getInternalReferrer();
+
+        const canGoBack =
+          previousURL !== null &&
+          window.history.length > 1;
+
+        /* ========================================
+           サイト内から来た場合
+
+           history.back()を使うことで
+           ランキングの選択タイプや
+           ページ位置も復元しやすくする
+        ======================================== */
+
+        if (canGoBack) {
+
+          startAnimation();
+
+          const goBack = () => {
+            window.history.back();
+          };
+
+          if (!hasGSAP || !pageWrapper) {
+            goBack();
+            return;
+          }
+
+          gsap.to(pageWrapper, {
+            opacity: 0,
+            duration: FADE_DURATION,
+            ease: "power1.inOut",
+            onComplete: goBack
+          });
+
+          return;
+        }
+
+        /* ========================================
+           直接アクセス・サイト外の場合
+
+           元のHTMLのhrefで指定された
+           地方ページへフェード遷移
+        ======================================== */
+
+        recordInternalNavigation(fallbackURL);
+
+        fadeNavigateTo(fallbackURL);
+      }
+    );
+  }
+
+  /* ========================================
      動的リンクの初期化
 
-     通常のフェードリンク取得より前に
-     タイプアイコンをリンク化する
+     通常のフェードリンク取得より先に
+     すべて実行する
   ======================================== */
 
   setupSpotTypeLinks();
   setupRatingLinks();
+  setupPreviousPageButton();
 
   /* ========================================
      フェード遷移用リンク取得
 
-     タイプアイコンのリンクも含まれる
+     タイプアイコンのリンクも含まれる。
+     県ページの戻るボタンは含まれない。
   ======================================== */
 
   const fadeLinks =
@@ -423,6 +762,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       event.preventDefault();
+
+      recordInternalNavigation(link.href);
 
       fadeNavigateTo(link.href);
 
@@ -544,6 +885,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const destination = link.href;
 
+      recordInternalNavigation(destination);
+
       startAnimation();
 
       if (!hasGSAP || !mainMap || !pageWrapper) {
@@ -609,6 +952,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      ブラウザの戻る・進む操作への対応
+
+     bfcacheから復帰した際に
+     フェード状態を解除する
   ======================================== */
 
   window.addEventListener("pageshow", event => {
