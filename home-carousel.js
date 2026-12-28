@@ -1,22 +1,26 @@
+
 /* ========================================
    むうタビ！
-   トップページの無限カルーセル
+   自動スクロール無限カルーセル
 
-   ・5種類の観光タイプ
-   ・3枚同時表示
-   ・中央カードを強調
-   ・無限ループ
-   ・左右ボタン
-   ・タッチスワイプ
+   ・5種類のアイコン
+   ・3アイコン同時表示
+   ・一定速度で左方向に自動移動
+   ・指で左右にドラッグ可能
+   ・ドラッグ終了後に自動再開
    ・5つのページ表示ドット
-   ・各ランキングページへのフェード遷移
+   ・ドットからアイコン選択
+   ・中央のアイコンを強調
+   ・各ランキングページへフェード遷移
 ======================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
   /* ========================================
-     5種類のアイコンと遷移先
+     5種類のアイコン
+
+     配列の順番がスクロール順になる
   ======================================== */
 
   const ITEMS = [
@@ -53,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   /* ========================================
-     HTML要素の取得
+     HTML要素
   ======================================== */
 
   const carousel =
@@ -65,12 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const track =
     document.getElementById("home-carousel-track");
 
-  const prevButton =
-    document.getElementById("home-carousel-prev");
-
-  const nextButton =
-    document.getElementById("home-carousel-next");
-
   const dotsContainer =
     document.getElementById("home-carousel-dots");
 
@@ -81,41 +79,50 @@ document.addEventListener("DOMContentLoaded", () => {
     !carousel ||
     !viewport ||
     !track ||
-    !prevButton ||
-    !nextButton ||
     !dotsContainer
   ) {
     return;
   }
 
   /* ========================================
-     設定
+     基本設定
   ======================================== */
 
   const TOTAL = ITEMS.length;
 
-  // 初期選択：ランキング
-  let currentIndex = 0;
+  /*
+     自動スクロールの速度
 
-  // スライド中フラグ
-  let isSliding = false;
+     5アイコンが1周する秒数
+     数値を小さくすると速くなる
 
-  // ページ遷移中フラグ
-  let isNavigating = false;
+     例：
+       15 → 速い
+       22 → 標準
+       30 → ゆっくり
+  */
+  const LOOP_SECONDS = 22;
 
-  // スワイプ直後のクリックを無効化
-  let suppressClickUntil = 0;
+  /*
+     ドットを押したときの
+     移動アニメーション時間
+  */
+  const DOT_MOVE_DURATION = 420;
 
-  // ポインター操作
-  let pointerStartX = null;
-  let pointerDeltaX = 0;
-  let pointerId = null;
-  let hasDragged = false;
+  /*
+     指で動かしたと判定する距離
+  */
+  const DRAG_THRESHOLD = 7;
 
-  // 1カード分の移動量
-  let step = 0;
+  /*
+     ページ遷移のフェード時間
+  */
+  const FADE_DURATION = 0.2;
 
-  // GSAP
+  /* ========================================
+     アニメーション対応状況
+  ======================================== */
+
   const hasGSAP =
     typeof window.gsap !== "undefined";
 
@@ -124,68 +131,95 @@ document.addEventListener("DOMContentLoaded", () => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-  const SLIDE_DURATION = 300;
+  /* ========================================
+     状態管理
+  ======================================== */
+
+  // カード幅＋間隔
+  let step = 0;
+
+  // 5アイコンで1周する距離
+  let loopWidth = 0;
+
+  // 現在の横移動量
+  let offset = 0;
+
+  // 最後のフレーム時刻
+  let lastFrameTime = null;
+
+  // requestAnimationFrame
+  let animationFrameId = null;
+
+  // ドラッグ操作
+  let isDragging = false;
+  let pointerId = null;
+  let pointerStartX = 0;
+  let pointerStartOffset = 0;
+  let hasDragged = false;
+
+  // スワイプ直後の誤タップ防止
+  let suppressClickUntil = 0;
+
+  // ページ遷移中
+  let isNavigating = false;
+
+  // 現在中央に近いアイコン
+  let activeIndex = -1;
+
+  // ドット操作による移動アニメーション
+  let dotAnimation = null;
 
   /* ========================================
-     インデックスを循環させる
-
-     例：
-     -1 → 4
-      5 → 0
+     インデックスを0～4に循環
   ======================================== */
 
   function wrapIndex(index) {
-    return (index % TOTAL + TOTAL) % TOTAL;
+    return (
+      (index % TOTAL) + TOTAL
+    ) % TOTAL;
   }
 
   /* ========================================
-     カード生成
+     アイコンカードを作成
   ======================================== */
 
-  function createCard(item, relativeIndex) {
-    const link = document.createElement("a");
+  function createCard(item, copyIndex) {
+    const link =
+      document.createElement("a");
 
-    link.className = "home-carousel-card";
+    link.className =
+      "home-carousel-card";
+
     link.href = item.href;
+
+    link.dataset.carouselId = item.id;
+
+    link.dataset.itemIndex =
+      String(ITEMS.indexOf(item));
+
+    link.dataset.copyIndex =
+      String(copyIndex);
 
     link.setAttribute(
       "aria-label",
       `${item.label}のランキングを見る`
     );
 
-    link.dataset.carouselId = item.id;
-
-    /* ========================================
-       中央カードを強調
-    ======================================== */
-
-    if (relativeIndex === 0) {
-      link.classList.add("is-center");
-    }
-
-    /* ========================================
-       画面外のカードを
-       Tabキー操作の対象から除外
-    ======================================== */
-
-    if (
-      relativeIndex < -1 ||
-      relativeIndex > 1
-    ) {
-      link.tabIndex = -1;
-      link.setAttribute("aria-hidden", "true");
-    }
+    link.draggable = false;
 
     /* ========================================
        アイコン画像
     ======================================== */
 
-    const image = document.createElement("img");
+    const image =
+      document.createElement("img");
 
     image.src = item.image;
     image.alt = item.label;
 
-    image.className = "home-carousel-icon";
+    image.className =
+      "home-carousel-icon";
+
     image.draggable = false;
 
     link.appendChild(image);
@@ -194,71 +228,76 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     7枚のカードを構築
+     5アイコンを3セット生成
 
-     現在の中央カードを基準に
+     5 × 3 = 15枚
 
-     -3 -2 -1 [0] +1 +2 +3
-
-     の7枚を生成する。
-
-     画面に見えるのは
-     -1 0 +1 の3枚。
+     同じ画像が繰り返されることで
+     スクロールが途切れなくなる
   ======================================== */
 
-  function renderCards() {
+  function createCards() {
     const fragment =
       document.createDocumentFragment();
 
-    for (let offset = -3; offset <= 3; offset++) {
-      const index = wrapIndex(
-        currentIndex + offset
-      );
-
-      const item = ITEMS[index];
-
-      const card = createCard(
-        item,
-        offset
-      );
-
-      fragment.appendChild(card);
+    for (
+      let copyIndex = 0;
+      copyIndex < 3;
+      copyIndex++
+    ) {
+      ITEMS.forEach(item => {
+        fragment.appendChild(
+          createCard(item, copyIndex)
+        );
+      });
     }
 
     track.replaceChildren(fragment);
-
-    updateStep();
-
-    /* ========================================
-       初期位置
-
-       7枚中、中央3枚が
-       表示される位置
-    ======================================== */
-
-    setTrackTransition(false);
-
-    setTrackPosition(-2 * step);
-
-    /* ========================================
-       次の描画フレームから
-       アニメーション可能にする
-    ======================================== */
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setTrackTransition(true);
-      });
-    });
-
-    updateDots();
   }
 
   /* ========================================
-     カード幅＋隙間を取得
+     ドットを5つ作成
   ======================================== */
 
-  function updateStep() {
+  function createDots() {
+    const fragment =
+      document.createDocumentFragment();
+
+    ITEMS.forEach((item, index) => {
+      const dot =
+        document.createElement("button");
+
+      dot.type = "button";
+      dot.className =
+        "home-carousel-dot";
+
+      dot.dataset.index = String(index);
+
+      dot.setAttribute(
+        "aria-label",
+        `${item.label}を中央に表示`
+      );
+
+      dot.addEventListener(
+        "click",
+        () => {
+          moveToItem(index);
+        }
+      );
+
+      fragment.appendChild(dot);
+    });
+
+    dotsContainer.replaceChildren(fragment);
+  }
+
+  /* ========================================
+     1枚分の横幅を取得
+
+     カードの幅とgapから計算
+  ======================================== */
+
+  function measureStep() {
     const card = track.querySelector(
       ".home-carousel-card"
     );
@@ -277,268 +316,361 @@ document.addEventListener("DOMContentLoaded", () => {
       parseFloat(styles.columnGap) || 0;
 
     step = cardWidth + gap;
+
+    loopWidth = step * TOTAL;
   }
 
   /* ========================================
-     トラックの移動
+     スクロール位置の正規化
+
+     中央セット付近の範囲に保つ
+
+     表示されるアイコンの並びは
+     座標を戻しても変わらない
   ======================================== */
 
-  function setTrackPosition(x) {
+  function normalizeOffset(value) {
+    if (loopWidth <= 0) {
+      return value;
+    }
+
+    const minimum = loopWidth;
+    const maximum = loopWidth * 2;
+
+    while (value >= maximum) {
+      value -= loopWidth;
+    }
+
+    while (value < minimum) {
+      value += loopWidth;
+    }
+
+    return value;
+  }
+
+  /* ========================================
+     トラックを表示位置に移動
+  ======================================== */
+
+  function updateTrackPosition() {
     track.style.transform =
-      `translate3d(${x}px, 0, 0)`;
+      `translate3d(${-offset}px, 0, 0)`;
   }
 
   /* ========================================
-     トラックのアニメーション
+     現在の中央アイコンを判定
+
+     表示領域の中央に最も近い
+     カードを選択する
   ======================================== */
 
-  function setTrackTransition(enabled) {
-    if (!enabled || reduceMotion) {
-      track.style.transition = "none";
+  function getCenterIndex() {
+    if (step <= 0) {
+      return 0;
+    }
+
+    /*
+       offset / step
+         → 左端のカード位置
+
+       +1
+         → 3枚表示の中央カード
+    */
+
+    const centerPosition =
+      Math.round(offset / step + 1);
+
+    return wrapIndex(centerPosition);
+  }
+
+  /* ========================================
+     中央カードとドットの表示を更新
+  ======================================== */
+
+  function updateActiveItem() {
+    if (step <= 0) {
       return;
     }
 
-    track.style.transition =
-      `transform ${SLIDE_DURATION}ms ease`;
-  }
+    const centerIndex =
+      getCenterIndex();
 
-  /* ========================================
-     ページ表示ドットを生成
-  ======================================== */
+    /*
+       選択中のアイコンが変わらなければ
+       DOMの更新は行わない
+    */
+    if (activeIndex === centerIndex) {
+      return;
+    }
 
-  function createDots() {
-    const fragment =
-      document.createDocumentFragment();
+    activeIndex = centerIndex;
 
-    ITEMS.forEach((item, index) => {
-      const dot = document.createElement("button");
+    /* ========================================
+       中央カードを強調
 
-      dot.type = "button";
-      dot.className = "home-carousel-dot";
+       中央に最も近い1枚だけを
+       is-centerにする
+    ======================================== */
 
-      dot.dataset.index = String(index);
+    const cards = Array.from(
+      track.querySelectorAll(
+        ".home-carousel-card"
+      )
+    );
 
-      dot.setAttribute(
-        "aria-label",
-        `${item.label}を中央に表示`
+    const centerPosition =
+      Math.round(offset / step + 1);
+
+    cards.forEach((card, index) => {
+      const isCenter =
+        index === centerPosition;
+
+      card.classList.toggle(
+        "is-center",
+        isCenter
       );
 
-      dot.addEventListener("click", () => {
-        goToIndex(index);
-      });
+      /*
+         見えていないカードは
+         キーボード操作対象から外す
+      */
+      const isVisible =
+        index >= centerPosition - 1 &&
+        index <= centerPosition + 1;
 
-      fragment.appendChild(dot);
+      card.tabIndex =
+        isVisible ? 0 : -1;
+
+      if (isVisible) {
+        card.removeAttribute(
+          "aria-hidden"
+        );
+      } else {
+        card.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+      }
     });
 
-    dotsContainer.replaceChildren(fragment);
+    /* ========================================
+       ドットの更新
+    ======================================== */
 
-    updateDots();
-  }
-
-  /* ========================================
-     ドットの選択状態
-  ======================================== */
-
-  function updateDots() {
     const dots =
       dotsContainer.querySelectorAll(
         ".home-carousel-dot"
       );
 
     dots.forEach((dot, index) => {
-      const active =
-        index === currentIndex;
+      const selected =
+        index === centerIndex;
 
       dot.classList.toggle(
         "is-active",
-        active
+        selected
       );
 
       dot.setAttribute(
         "aria-current",
-        active ? "true" : "false"
+        selected ? "true" : "false"
       );
     });
   }
 
   /* ========================================
-     カルーセルを1枚移動
-
-     direction:
-       1  → 次へ
-      -1  → 前へ
+     スクロール位置の描画
   ======================================== */
 
-  function slide(direction, initialDelta = 0) {
-    if (isSliding || isNavigating) {
-      return;
-    }
-
-    isSliding = true;
-
-    const targetX =
-      (-2 - direction) * step;
-
-    /* ========================================
-       動きを減らす設定なら即時切り替え
-    ======================================== */
-
-    if (reduceMotion) {
-      currentIndex = wrapIndex(
-        currentIndex + direction
-      );
-
-      renderCards();
-
-      isSliding = false;
-      return;
-    }
-
-    /* ========================================
-       現在の位置から次の位置へ移動
-    ======================================== */
-
-    setTrackTransition(true);
-
-    setTrackPosition(targetX);
-
-    /* ========================================
-       スライド完了後、
-       中央のカードを基準に再構築
-
-       これで無限ループになる
-    ======================================== */
-
-    let finished = false;
-
-    const complete = () => {
-      if (finished) {
-        return;
-      }
-
-      finished = true;
-
-      track.removeEventListener(
-        "transitionend",
-        onEnd
-      );
-
-      currentIndex = wrapIndex(
-        currentIndex + direction
-      );
-
-      renderCards();
-
-      isSliding = false;
-    };
-
-    const onEnd = event => {
-      if (
-        event.target === track &&
-        event.propertyName === "transform"
-      ) {
-        complete();
-      }
-    };
-
-    track.addEventListener(
-      "transitionend",
-      onEnd
-    );
-
-    // transitionendが発生しない場合への対策
-    window.setTimeout(
-      complete,
-      SLIDE_DURATION + 80
-    );
+  function render() {
+    updateTrackPosition();
+    updateActiveItem();
   }
 
   /* ========================================
-     次へ
+     ドットを押した場合の移動
+
+     指定されたアイコンが
+     中央に来る位置へ移動する
+
+     無限ループのため
+     近い方向へ移動する
   ======================================== */
 
-  function next() {
-    slide(1);
-  }
-
-  /* ========================================
-     前へ
-  ======================================== */
-
-  function previous() {
-    slide(-1);
-  }
-
-  /* ========================================
-     指定のアイコンに移動
-
-     ドット選択用
-  ======================================== */
-
-  function goToIndex(index) {
+  function moveToItem(index) {
     if (
-      isSliding ||
       isNavigating ||
-      currentIndex === index
+      isDragging ||
+      step <= 0
     ) {
       return;
     }
 
-    const forward =
-      (index - currentIndex + TOTAL) % TOTAL;
+    const targetIndex =
+      wrapIndex(index);
 
-    const backward =
-      (currentIndex - index + TOTAL) % TOTAL;
+    const now = performance.now();
+
+    /*
+       中央に表示したいアイコンの
+       基準位置を計算する
+    */
+    let targetOffset =
+      (TOTAL + targetIndex - 1) * step;
+
+    targetOffset =
+      normalizeOffset(targetOffset);
+
+    /*
+       5アイコンの円環上で
+       最短の移動距離を計算
+    */
+    let difference =
+      targetOffset - offset;
+
+    if (difference > loopWidth / 2) {
+      difference -= loopWidth;
+    }
+
+    if (difference < -loopWidth / 2) {
+      difference += loopWidth;
+    }
 
     /* ========================================
-       最短方向へ移動
-
-       複数枚離れている場合は
-       対象カードを中央として再描画
+       動きを減らす設定なら即座に移動
     ======================================== */
 
-    if (forward === 1) {
-      next();
+    if (reduceMotion) {
+      offset = normalizeOffset(
+        offset + difference
+      );
+
+      dotAnimation = null;
+      render();
       return;
     }
 
-    if (backward === 1) {
-      previous();
-      return;
-    }
+    /* ========================================
+       なめらかな移動
+    ======================================== */
 
-    currentIndex = index;
-
-    renderCards();
+    dotAnimation = {
+      startTime: now,
+      startOffset: offset,
+      distance: difference,
+      duration: DOT_MOVE_DURATION
+    };
   }
 
   /* ========================================
-     左右ボタン
+     イージング
+
+     ドット操作時だけ使用
+
+     自動スクロールは
+     常に一定速度
   ======================================== */
 
-  prevButton.addEventListener(
-    "click",
-    previous
-  );
-
-  nextButton.addEventListener(
-    "click",
-    next
-  );
+  function easeInOut(progress) {
+    return progress * progress *
+      (3 - 2 * progress);
+  }
 
   /* ========================================
-     ポインター操作開始
+     自動スクロール処理
 
-     スマートフォンの指操作にも対応
+     requestAnimationFrameで
+     毎フレーム位置を更新する
+  ======================================== */
+
+  function animate(timestamp) {
+    if (lastFrameTime === null) {
+      lastFrameTime = timestamp;
+    }
+
+    /*
+       前フレームからの経過時間
+
+       タブ復帰時などに
+       大きく飛ばないよう制限
+    */
+    const deltaSeconds = Math.min(
+      (timestamp - lastFrameTime) / 1000,
+      0.05
+    );
+
+    lastFrameTime = timestamp;
+
+    /* ========================================
+       ドット操作中
+    ======================================== */
+
+    if (dotAnimation) {
+      const elapsed =
+        timestamp - dotAnimation.startTime;
+
+      const progress = Math.min(
+        elapsed / dotAnimation.duration,
+        1
+      );
+
+      const eased =
+        easeInOut(progress);
+
+      offset = normalizeOffset(
+        dotAnimation.startOffset +
+        dotAnimation.distance * eased
+      );
+
+      if (progress >= 1) {
+        dotAnimation = null;
+      }
+
+    /* ========================================
+       通常の自動スクロール
+
+       左方向へ一定速度で移動
+    ======================================== */
+
+    } else if (
+      !isDragging &&
+      !isNavigating &&
+      !reduceMotion &&
+      !document.hidden
+    ) {
+      /*
+         5アイコンがLOOP_SECONDS秒で
+         1周する速度
+
+         px / 秒
+      */
+      const speed =
+        loopWidth / LOOP_SECONDS;
+
+      /*
+         左方向へ進むため
+         offsetを増加させる
+      */
+      offset += speed * deltaSeconds;
+
+      offset = normalizeOffset(offset);
+    }
+
+    render();
+
+    animationFrameId =
+      requestAnimationFrame(animate);
+  }
+
+  /* ========================================
+     指でのドラッグ開始
   ======================================== */
 
   viewport.addEventListener(
     "pointerdown",
     event => {
-      if (
-        isSliding ||
-        isNavigating
-      ) {
+
+      if (isNavigating) {
         return;
       }
 
@@ -549,130 +681,138 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      /*
+         ドット操作による移動があれば中断
+      */
+      dotAnimation = null;
+
+      isDragging = true;
+      hasDragged = false;
+
       pointerId = event.pointerId;
       pointerStartX = event.clientX;
-      pointerDeltaX = 0;
-      hasDragged = false;
-    }
-  );
+      pointerStartOffset = offset;
 
-  /* ========================================
-     横方向へのドラッグ
-  ======================================== */
-
-  viewport.addEventListener(
-    "pointermove",
-    event => {
-      if (
-        pointerStartX === null ||
-        pointerId !== event.pointerId ||
-        isSliding
-      ) {
-        return;
-      }
-
-      const delta =
-        event.clientX - pointerStartX;
-
-      pointerDeltaX = delta;
-
-      if (Math.abs(delta) < 6) {
-        return;
-      }
-
-      hasDragged = true;
-
-      /* ========================================
-         指の移動に合わせて少し動かす
-      ======================================== */
-
-      const limitedDelta = Math.max(
-        -step,
-        Math.min(step, delta)
-      );
-
-      setTrackTransition(false);
-
-      setTrackPosition(
-        -2 * step + limitedDelta
+      viewport.classList.add(
+        "is-dragging"
       );
     }
   );
 
   /* ========================================
-     スワイプ終了
+     ドラッグ中の位置更新
+
+     指を右に動かす
+       → アイコンも右へ
+
+     指を左に動かす
+       → アイコンも左へ
   ======================================== */
 
-  function finishSwipe(event) {
+  function handlePointerMove(event) {
     if (
-      pointerStartX === null ||
+      !isDragging ||
       pointerId !== event.pointerId
     ) {
       return;
     }
 
-    const delta = pointerDeltaX;
+    const difference =
+      event.clientX - pointerStartX;
 
-    pointerStartX = null;
-    pointerDeltaX = 0;
-    pointerId = null;
-
-    /* ========================================
-       クリックと誤認しないための処理
-    ======================================== */
-
-    if (hasDragged) {
-      suppressClickUntil =
-        Date.now() + 400;
+    if (
+      Math.abs(difference) >
+      DRAG_THRESHOLD
+    ) {
+      hasDragged = true;
     }
 
-    hasDragged = false;
-
-    /* ========================================
-       一定距離以上なら切り替え
-    ======================================== */
-
-    const threshold = Math.min(
-      45,
-      step * 0.3
+    offset = normalizeOffset(
+      pointerStartOffset - difference
     );
 
-    if (Math.abs(delta) >= threshold) {
-      if (delta < 0) {
-        next();
-      } else {
-        previous();
-      }
-
-      return;
-    }
-
-    /* ========================================
-       距離が短い場合は元に戻す
-    ======================================== */
-
-    setTrackTransition(true);
-
-    setTrackPosition(
-      -2 * step
-    );
+    render();
   }
 
-  viewport.addEventListener(
-    "pointerup",
-    finishSwipe
-  );
-
-  viewport.addEventListener(
-    "pointercancel",
-    finishSwipe
+  window.addEventListener(
+    "pointermove",
+    handlePointerMove
   );
 
   /* ========================================
-     カードから各ページへ遷移
+     ドラッグ終了
+  ======================================== */
 
-     動的に生成されるカードも
-     イベント委譲で対応
+  function finishDragging(event) {
+    if (
+      !isDragging ||
+      pointerId !== event.pointerId
+    ) {
+      return;
+    }
+
+    /*
+       ドラッグ後のクリック誤判定を防ぐ
+    */
+    if (hasDragged) {
+      suppressClickUntil =
+        performance.now() + 350;
+    }
+
+    isDragging = false;
+    hasDragged = false;
+    pointerId = null;
+
+    viewport.classList.remove(
+      "is-dragging"
+    );
+
+    /*
+       offsetは現在位置のまま維持
+
+       次のアニメーションフレームから
+       自動スクロールを再開する
+    */
+  }
+
+  window.addEventListener(
+    "pointerup",
+    finishDragging
+  );
+
+  window.addEventListener(
+    "pointercancel",
+    finishDragging
+  );
+
+  /* ========================================
+     ブラウザ標準の画像ドラッグを防止
+  ======================================== */
+
+  track.addEventListener(
+    "dragstart",
+    event => {
+      event.preventDefault();
+    }
+  );
+
+  /* ========================================
+     アイコンをタップしたときの遷移
+
+     ランキング
+       → ranking.html
+
+     自然
+       → ranking.html?type=nature
+
+     施設
+       → ranking.html?type=facility
+
+     歴史・文化
+       → ranking.html?type=culture
+
+     温泉
+       → ranking.html?type=onsen
   ======================================== */
 
   track.addEventListener(
@@ -687,11 +827,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       /* ========================================
-         スワイプ直後はクリックしない
+         スワイプ直後の誤タップ防止
       ======================================== */
 
       if (
-        Date.now() < suppressClickUntil
+        performance.now() <
+        suppressClickUntil
       ) {
         event.preventDefault();
         return;
@@ -707,7 +848,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      if (isNavigating || isSliding) {
+      if (isNavigating || isDragging) {
         event.preventDefault();
         return;
       }
@@ -719,7 +860,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const destination = card.href;
 
       /* ========================================
-         GSAPがない場合は通常遷移
+         アニメーションなしの遷移
       ======================================== */
 
       if (
@@ -737,8 +878,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       gsap.to(pageWrapper, {
         opacity: 0,
-        duration: 0.2,
+        duration: FADE_DURATION,
         ease: "power1.inOut",
+
         onComplete: () => {
           window.location.href = destination;
         }
@@ -747,32 +889,44 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   /* ========================================
-     画面幅変更への対応
+     画面幅変更時の対応
+
+     横幅が変わっても
+     中央のアイコンを維持する
   ======================================== */
+
+  function handleResize() {
+    if (step <= 0) {
+      measureStep();
+      return;
+    }
+
+    /*
+       現在の位置を
+       カード単位の割合で保存
+    */
+    const cardPosition =
+      offset / step;
+
+    measureStep();
+
+    offset = normalizeOffset(
+      cardPosition * step
+    );
+
+    dotAnimation = null;
+    activeIndex = -1;
+
+    render();
+  }
 
   window.addEventListener(
     "resize",
-    () => {
-      if (isSliding) {
-        return;
-      }
-
-      updateStep();
-
-      setTrackTransition(false);
-
-      setTrackPosition(
-        -2 * step
-      );
-
-      requestAnimationFrame(() => {
-        setTrackTransition(true);
-      });
-    }
+    handleResize
   );
 
   /* ========================================
-     ブラウザの戻る操作
+     bfcache復帰への対応
   ======================================== */
 
   window.addEventListener(
@@ -783,9 +937,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       isNavigating = false;
-      isSliding = false;
+      isDragging = false;
 
-      renderCards();
+      dotAnimation = null;
+      lastFrameTime = null;
+
+      viewport.classList.remove(
+        "is-dragging"
+      );
 
       if (hasGSAP && pageWrapper) {
         gsap.killTweensOf(pageWrapper);
@@ -794,6 +953,8 @@ document.addEventListener("DOMContentLoaded", () => {
           clearProps: "opacity"
         });
       }
+
+      handleResize();
     }
   );
 
@@ -801,7 +962,35 @@ document.addEventListener("DOMContentLoaded", () => {
      初期化
   ======================================== */
 
+  createCards();
   createDots();
-  renderCards();
+
+  measureStep();
+
+  /*
+     初期状態
+
+     ランキングが中央に来るよう設定
+
+     左：温泉
+     中：ランキング
+     右：自然
+  */
+
+  if (step > 0) {
+    offset = normalizeOffset(
+      9 * step
+    );
+  }
+
+  activeIndex = -1;
+  render();
+
+  /* ========================================
+     アニメーション開始
+  ======================================== */
+
+  animationFrameId =
+    requestAnimationFrame(animate);
 
 });
