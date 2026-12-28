@@ -6,6 +6,8 @@
    ・通常フェード遷移
    ・地方選択時の地図拡大
    ・観光タイプアイコンからランキングへ遷移
+   ・おすすめ度からランキングへ遷移
+   ・全国ランキング表示からランキングへ遷移
    ・ブラウザ戻る操作への対応
 ======================================== */
 
@@ -65,6 +67,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function navigateTo(url) {
     window.location.href = url;
+  }
+
+  /* ========================================
+     共通フェード遷移
+
+     動的にリンク化した要素にも使用
+
+     ・画面を0.2秒でフェードアウト
+     ・アニメーション終了後に遷移
+     ・二重操作を防止
+  ======================================== */
+
+  function fadeNavigateTo(destination) {
+    if (isAnimating) {
+      return;
+    }
+
+    startAnimation();
+
+    // GSAPが利用できない場合
+    if (!hasGSAP || !pageWrapper) {
+      navigateTo(destination);
+      return;
+    }
+
+    gsap.to(pageWrapper, {
+      opacity: 0,
+      duration: FADE_DURATION,
+      ease: "power1.inOut",
+      onComplete: () => {
+        navigateTo(destination);
+      }
+    });
   }
 
   /* ========================================
@@ -185,11 +220,146 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================
-     タイプアイコンのリンク化を
-     通常リンク処理より先に実行
+     ★今回追加する機能★
+
+     おすすめ度と全国ランキングを
+     ランキングページへのリンクに変換
+
+     対象：
+       .rating-left
+       .rating-right
+
+     両方とも領域全体をタップ可能にする
+
+     47県のHTMLは変更不要
+  ======================================== */
+
+  function setupRatingLinks() {
+
+    // 都道府県ページだけで実行
+    if (
+      !document.body.classList.contains(
+        "page-kenmei"
+      )
+    ) {
+      return;
+    }
+
+    const ratingAreas =
+      document.querySelectorAll(
+        ".spot-rating .rating-left, " +
+        ".spot-rating .rating-right"
+      );
+
+    const destination = "./ranking.html";
+
+    ratingAreas.forEach(area => {
+
+      /* ========================================
+         既に設定済みなら二重登録しない
+      ======================================== */
+
+      if (area.dataset.rankingLinkReady === "true") {
+        return;
+      }
+
+      area.dataset.rankingLinkReady = "true";
+
+      /* ========================================
+         タップできることが分かる表示
+      ======================================== */
+
+      area.style.cursor = "pointer";
+
+      /*
+         スマートフォンでタップした際の
+         ハイライトを抑える
+      */
+      area.style.webkitTapHighlightColor =
+        "transparent";
+
+      /* ========================================
+         キーボード操作への対応
+      ======================================== */
+
+      area.setAttribute(
+        "role",
+        "link"
+      );
+
+      area.setAttribute(
+        "tabindex",
+        "0"
+      );
+
+      const areaLabel =
+        area.classList.contains("rating-left")
+          ? "おすすめ度から全国ランキングを見る"
+          : "全国ランキング一覧を見る";
+
+      area.setAttribute(
+        "aria-label",
+        areaLabel
+      );
+
+      area.title = "ランキング一覧を見る";
+
+      /* ========================================
+         クリック・タップで遷移
+      ======================================== */
+
+      area.addEventListener("click", event => {
+
+        // Ctrl / Cmdなどの修飾キー付きは対象外
+        if (
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0
+        ) {
+          return;
+        }
+
+        // 内部に別のリンクがある場合は干渉しない
+        if (event.target.closest("a")) {
+          return;
+        }
+
+        fadeNavigateTo(destination);
+      });
+
+      /* ========================================
+         Enterキー / Spaceキーで遷移
+      ======================================== */
+
+      area.addEventListener("keydown", event => {
+
+        if (
+          event.key !== "Enter" &&
+          event.key !== " "
+        ) {
+          return;
+        }
+
+        // ページのスクロールを防ぐ
+        event.preventDefault();
+
+        fadeNavigateTo(destination);
+      });
+
+    });
+  }
+
+  /* ========================================
+     動的リンクの初期化
+
+     通常のフェードリンク取得より前に
+     タイプアイコンをリンク化する
   ======================================== */
 
   setupSpotTypeLinks();
+  setupRatingLinks();
 
   /* ========================================
      フェード遷移用リンク取得
@@ -254,35 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       event.preventDefault();
 
-      if (isAnimating) {
-        return;
-      }
-
-      const destination = link.href;
-
-      startAnimation();
-
-      /* ========================================
-         GSAPがない場合
-      ======================================== */
-
-      if (!hasGSAP || !pageWrapper) {
-        navigateTo(destination);
-        return;
-      }
-
-      /* ========================================
-         フェードアウト後に遷移
-      ======================================== */
-
-      gsap.to(pageWrapper, {
-        opacity: 0,
-        duration: FADE_DURATION,
-        ease: "power1.inOut",
-        onComplete: () => {
-          navigateTo(destination);
-        }
-      });
+      fadeNavigateTo(link.href);
 
     });
   });
