@@ -1653,7 +1653,7 @@ body {
 .home-overlay-character {
   position: absolute;
   left: -3%;
-  bottom: -30%;
+  bottom: -25%;
   width: 25%;
   max-width: 160px;
   height: auto;
