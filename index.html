@@ -12,6 +12,9 @@
 
   <!-- カルーセル専用CSS -->
   <link rel="stylesheet" href="./home-carousel.css">
+
+  <!-- トップページのキャラクター配置用CSS -->
+  <link rel="stylesheet" href="./home-character.css">
 </head>
 
 <body class="page-home">
@@ -78,29 +81,6 @@
       </div>
 
       <!-- =====================================
-           むうタビ！紹介エリア
-      ====================================== -->
-      <section class="home-introduction">
-
-        <div class="home-intro-heading">
-          <h2 class="home-intro-title">
-            むうタビ！とは
-          </h2>
-        </div>
-
-        <div class="home-intro-description">
-          <p>
-            「定番の観光地じゃ物足りない。」<br>
-            「冒険はしたいけど失敗はしたくない。」<br>
-            そんなあなたに、ピッタリのガイドブック。<br>
-            47都道府県を旅したむうが、知名度や歴史的価値にとらわれずに、「本当に行って欲しい47カ所」を集めました。<br>
-            まだ君の知らない日本を見に行こう。
-          </p>
-        </div>
-
-      </section>
-
-      <!-- =====================================
            次どこ行こう？
            自動スクロールカルーセル
       ====================================== -->
@@ -121,7 +101,7 @@
 
         <!-- 見出し下の説明 -->
         <p class="home-next-description">
-          今の気分に合わせた旅先をおすすめ！
+          今の気分にぴったりの旅先を探してみよう。
         </p>
 
         <!-- カルーセル -->
@@ -137,15 +117,7 @@
             id="home-carousel-viewport"
           >
 
-            <!--
-              JavaScriptでアイコンを自動生成
-
-              ランキング
-              自然
-              施設
-              歴史・文化
-              温泉
-            -->
+            <!-- JSで5種類のアイコンを生成 -->
             <div
               class="home-carousel-track"
               id="home-carousel-track"
@@ -163,6 +135,42 @@
         </div>
 
       </section>
+
+<!-- =====================================
+     むうタビ！紹介エリア
+====================================== -->
+      <section class="home-introduction">
+
+        <div class="home-intro-heading">
+          <h2 class="home-intro-title">
+            むうタビ！とは
+          </h2>
+        </div>
+
+        <div class="home-intro-description">
+          <p>
+            「定番の観光地じゃ物足りない。」<br>
+            「冒険はしたいけど失敗はしたくない。」<br>
+            そんなあなたに、ピッタリのガイドブック。<br><br>
+            47都道府県を旅したむうが、知名度や歴史的価値にとらわれずに、「本当に行って欲しい47カ所」を集めました。<br>
+            まだ君の知らない日本を見に行こう。
+          </p>
+        </div>
+
+      </section>
+      
+      <!-- =====================================
+           白枠からはみ出すキャラクター
+
+           白枠の左下を基準に配置
+           レイアウト上のスペースは占有しない
+      ====================================== -->
+      <img
+        src="./images/オレンジスウェットむう.png"
+        alt=""
+        class="home-overlay-character"
+        draggable="false"
+      >
 
     </div>
 
