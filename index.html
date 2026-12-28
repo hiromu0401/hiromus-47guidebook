@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -6,7 +7,7 @@
 
   <title>むうタビ！</title>
 
-  <!-- 既存のCSS -->
+  <!-- 共通CSS -->
   <link rel="stylesheet" href="./style.css">
 
   <!-- カルーセル専用CSS -->
@@ -100,7 +101,8 @@
       </section>
 
       <!-- =====================================
-           次どこ行こう？ カルーセル
+           次どこ行こう？
+           自動スクロールカルーセル
       ====================================== -->
       <section
         class="home-next-section"
@@ -117,79 +119,53 @@
           </h2>
         </div>
 
-        <!-- カルーセル全体 -->
+        <!-- 見出し下の説明 -->
+        <p class="home-next-description">
+          今の気分にぴったりの旅先を探してみよう。
+        </p>
+
+        <!-- カルーセル -->
         <div
           class="home-carousel"
           id="home-carousel"
           aria-label="観光タイプを選ぶ"
         >
 
-          <!-- 左側のキャラクター -->
-          <div class="home-carousel-character-area">
+          <!-- 横スクロール表示領域 -->
+          <div
+            class="home-carousel-viewport"
+            id="home-carousel-viewport"
+          >
 
-            <img
-              src="./images/オレンジスウェットむう.png"
-              alt=""
-              class="home-carousel-character"
-              onerror="this.hidden=true"
-            >
+            <!--
+              JavaScriptでアイコンを自動生成
 
-          </div>
-
-          <!-- 右側の選択エリア -->
-          <div class="home-carousel-main">
-
-            <!-- スライダーと矢印 -->
-            <div class="home-carousel-slider">
-
-              <!-- 前へ -->
-              <button
-                type="button"
-                id="home-carousel-prev"
-                class="home-carousel-arrow home-carousel-prev"
-                aria-label="前の観光タイプを表示"
-              >
-                &#10094;
-              </button>
-
-              <!-- 表示領域 -->
-              <div
-                class="home-carousel-viewport"
-                id="home-carousel-viewport"
-              >
-                <!-- JSで7枚のカードを生成 -->
-                <div
-                  class="home-carousel-track"
-                  id="home-carousel-track"
-                ></div>
-              </div>
-
-              <!-- 次へ -->
-              <button
-                type="button"
-                id="home-carousel-next"
-                class="home-carousel-arrow home-carousel-next"
-                aria-label="次の観光タイプを表示"
-              >
-                &#10095;
-              </button>
-
-            </div>
-
-            <!-- ページ表示ドット -->
+              ランキング
+              自然
+              施設
+              歴史・文化
+              温泉
+            -->
             <div
-              class="home-carousel-dots"
-              id="home-carousel-dots"
-              aria-label="観光タイプのページ切り替え"
+              class="home-carousel-track"
+              id="home-carousel-track"
             ></div>
 
           </div>
+
+          <!-- 5つのページ表示ドット -->
+          <div
+            class="home-carousel-dots"
+            id="home-carousel-dots"
+            aria-label="表示するアイコンを選択"
+          ></div>
 
         </div>
 
       </section>
 
     </div>
+
   </div>
 
   <!-- GSAPライブラリ -->
@@ -198,7 +174,7 @@
   <!-- 既存JavaScript -->
   <script src="./script.js"></script>
 
-  <!-- カルーセル専用JavaScript -->
+  <!-- 自動スクロールカルーセル -->
   <script src="./home-carousel.js"></script>
 
 </body>
